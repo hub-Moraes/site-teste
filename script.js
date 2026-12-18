@@ -120,6 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "public/purpose/fast-space-food/pc_m.jpg",
                 "public/purpose/fast-space-food/IMG_6506-2.jpg",
                 /* writing */
+                "public/purpose/writing/animacao.mp4",
                 "public/purpose/writing/amostra1.jpg",
                 
             ],
@@ -337,10 +338,33 @@ document.addEventListener("DOMContentLoaded", () => {
                     const video = button.closest(".project-carousel-slide")?.querySelector("video");
                     if (!video) return;
 
-                    // O som começa habilitado; o usuário pode silenciá-lo pelo botão.
+                    // O som começa habilitado; este vídeo recebe ganho adicional.
                     video.muted = false;
+                    video.volume = 1;
+
+                    const isWritingAnimation = /public\/purpose\/writing\/animacao\.mp4(?:\?.*)?$/i.test(video.currentSrc || video.src);
+                    let audioContext = null;
+
+                    if (isWritingAnimation) {
+                        try {
+                            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                            if (AudioContextClass) {
+                                audioContext = new AudioContextClass();
+                                const sourceNode = audioContext.createMediaElementSource(video);
+                                const gainNode = audioContext.createGain();
+                                gainNode.gain.value = 2;
+                                sourceNode.connect(gainNode);
+                                gainNode.connect(audioContext.destination);
+                            }
+                        } catch (error) {
+                            console.warn("Não foi possível amplificar o áudio deste vídeo:", error);
+                        }
+                    }
 
                     button.addEventListener("click", () => {
+                        if (audioContext && audioContext.state === "suspended") {
+                            audioContext.resume();
+                        }
                         video.muted = !video.muted;
                         const soundEnabled = !video.muted;
                         button.setAttribute("aria-pressed", String(soundEnabled));
