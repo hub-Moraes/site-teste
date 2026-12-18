@@ -4758,3 +4758,9 @@ nav {
         font-size: clamp(33.6px, 10.4vw, 60.8px) !important;
     }
 }
+
+/* PROJECT PAGE TITLE — REDUCED SIZE AND SENTENCE CASE */
+.project-detail-page-title {
+    font-size: clamp(36px, 6vw, 92px) !important;
+    text-transform: none !important;
+}
