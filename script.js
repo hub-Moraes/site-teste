@@ -107,22 +107,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "public/purpose/capa.jpg",
-                /* fast space food */
-                "public/purpose/fast-space-food/animacao.mp4",
-                "public/purpose/fast-space-food/amostra1.jpg",
-                "public/purpose/skate/video.mp4",
-                "public/purpose/fast-space-food/pc_g.jpg",
-                "public/purpose/fast-space-food/IMG_6478-2.jpg",
-                "public/purpose/fast-space-food/pc_p.jpg",
+                "public/purpose/fast-space-food/FAST SPACE FOOD.jpg",
+                "public/purpose/fast-space-food/IMG_6163-2.jpg",
                 "public/purpose/fast-space-food/IMG_6193-2.jpg",
-                "public/purpose/fast-space-food/pc_c.jpg",
                 "public/purpose/fast-space-food/IMG_6235-2.jpg",
-                "public/purpose/fast-space-food/pc_m.jpg",
+                "public/purpose/fast-space-food/IMG_6249-2.jpg",
+                "public/purpose/fast-space-food/IMG_6460-2.jpg",
+                "public/purpose/fast-space-food/IMG_6465-2.jpg",
+                "public/purpose/fast-space-food/IMG_6478-2.jpg",
+                "public/purpose/fast-space-food/IMG_6491-2.jpg",
                 "public/purpose/fast-space-food/IMG_6506-2.jpg",
-                /* writing */
+                "public/purpose/fast-space-food/amostra.jpg",
+                "public/purpose/fast-space-food/amostra1.jpg",
+                "public/purpose/fast-space-food/animacao.mp4",
+                "public/purpose/fast-space-food/dedos-marcianos.png",
+                "public/purpose/fast-space-food/espaguete.png",
+                "public/purpose/fast-space-food/gorro.png",
+                "public/purpose/fast-space-food/mb_c1.jpg",
+                "public/purpose/fast-space-food/mb_g1.jpg",
+                "public/purpose/fast-space-food/mb_m1.jpg",
+                "public/purpose/fast-space-food/mb_p.jpg",
+                "public/purpose/fast-space-food/pc_c.jpg",
+                "public/purpose/fast-space-food/pc_g.jpg",
+                "public/purpose/fast-space-food/pc_m.jpg",
+                "public/purpose/fast-space-food/pc_p.jpg",
+                "public/purpose/fast-space-food/pirulito.png",
+                "public/purpose/fast-space-food/sopa-astronauta.png",
+                "public/purpose/skate/video.mp4",
                 "public/purpose/writing/animacao.mp4",
                 "public/purpose/writing/amostra1.jpg",
-                
             ],
         },
         {
@@ -296,6 +309,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${media.map((source, index) => {
                     const safeSource = escapeHTML(source.startsWith("public/") ? "../" + source : source);
                     if (isVideoSource(source)) {
+                        if (requestedSlug === "purpose") {
+                            return `
+                                <figure class="project-detail-media project-detail-video project-detail-video-autoplay">
+                                    <video src="${safeSource}" autoplay muted loop playsinline preload="metadata" aria-label="${title} project video ${index + 1}"></video>
+                                    <button class="project-detail-sound-toggle" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+                                    </button>
+                                </figure>
+                            `;
+                        }
                         return `
                             <figure class="project-detail-media project-detail-video">
                                 <video src="${safeSource}" controls playsinline preload="metadata" aria-label="${title} project video ${index + 1}"></video>
@@ -314,6 +337,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 <a href="../index.html#contact">Get in touch ↗</a>
             </footer>
         `;
+
+        if (requestedSlug === "purpose") {
+            projectDetail.querySelectorAll(".project-detail-sound-toggle").forEach((button) => {
+                button.addEventListener("click", () => {
+                    const video = button.closest(".project-detail-video-autoplay")?.querySelector("video");
+                    if (!video) return;
+                    video.muted = !video.muted;
+                    button.setAttribute("aria-pressed", String(!video.muted));
+                    button.setAttribute("aria-label", video.muted ? "Activate sound" : "Mute sound");
+                    button.setAttribute("title", video.muted ? "Activate sound" : "Mute sound");
+                    button.innerHTML = video.muted
+                        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>'
+                        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>';
+                });
+            });
+        }
     }
 
     renderProjectShowcase();
