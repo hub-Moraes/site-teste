@@ -4048,3 +4048,10 @@ nav {
 .project-showcase-caption > .project-showcase-timeline-year {
     font-weight: 300 !important;
 }
+
+
+/* Compact header spacing while keeping the logo and menu aligned. */
+#siteHeader.site-header {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
