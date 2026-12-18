@@ -107,8 +107,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "public/purpose/capa.jpg",
+                /* fast space food */
                 "public/purpose/fast-space-food/animacao.mp4",
                 "public/purpose/fast-space-food/amostra1.jpg",
+                "public/purpose/skate/video.mp4",
+                "public/purpose/fast-space-food/pc_g.jpg",
+                "public/purpose/fast-space-food/IMG_6478-2.jpg",
+                "public/purpose/fast-space-food/pc_p.jpg",
+                "public/purpose/fast-space-food/IMG_6193-2.jpg",
+                "public/purpose/fast-space-food/pc_c.jpg",
+                "public/purpose/fast-space-food/IMG_6235-2.jpg",
+                "public/purpose/fast-space-food/pc_m.jpg",
+                "public/purpose/fast-space-food/IMG_6506-2.jpg",
+                /* writing */
+                "public/purpose/writing/amostra1.jpg",
+                
             ],
         },
         {
