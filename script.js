@@ -236,7 +236,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     playsinline
                     preload="metadata"
                     aria-label="Vídeo do projeto ${safeTitle}"
-                ></video>`
+                ></video>
+                <button class="project-video-sound" type="button" aria-label="Ativar som do vídeo" aria-pressed="false" title="Ativar som">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+                        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                        <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+                    </svg>
+                </button>`
             : `<img
                     src="${safeSource}"
                     alt="${safeTitle} — material ${index + 1}"
@@ -326,6 +333,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 const slides = Array.from(
                     carousel.querySelectorAll(".project-carousel-slide"),
                 );
+
+                carousel.querySelectorAll(".project-video-sound").forEach((button) => {
+                    const video = button.closest(".project-carousel-slide")?.querySelector("video");
+                    if (!video) return;
+
+                    button.addEventListener("click", () => {
+                        video.muted = !video.muted;
+                        const soundEnabled = !video.muted;
+                        button.setAttribute("aria-pressed", String(soundEnabled));
+                        button.setAttribute("aria-label", soundEnabled ? "Desativar som do vídeo" : "Ativar som do vídeo");
+                        button.title = soundEnabled ? "Desativar som" : "Ativar som";
+                        button.innerHTML = soundEnabled
+                            ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>`
+                            : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>`;
+                    });
+                });
 
                 if (slides.length <= 1) {
                     carousel
