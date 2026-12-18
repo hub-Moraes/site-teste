@@ -3811,3 +3811,152 @@ nav {
     top: auto !important;
     max-height: none !important;
 }
+
+
+/* =========================================================
+   LOGO GALLERY — RESPONSIVE SPRITE GRID
+========================================================= */
+.logos-section {
+    width: 100%;
+    padding: clamp(5rem, 9vw, 9rem) clamp(1.25rem, 5.5vw, 5.5rem);
+    background: #050505;
+    color: #f1efeb;
+}
+
+.logos-container {
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto;
+}
+
+.logos-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.logos-eyebrow {
+    margin: 0;
+    color: #96928c;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.logos-header h2 {
+    margin: 0;
+    color: #f1efeb;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+}
+
+.logos-header h2 span {
+    color: #b8b1a7;
+}
+
+.logos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 28px);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 220px;
+    margin: 0;
+    padding: clamp(18px, 2.3vw, 34px);
+    border: 1px solid rgba(241, 239, 235, 0.12);
+    background: #0b0b0b;
+    transition: border-color 180ms ease, background 180ms ease;
+}
+
+.logo-item:hover {
+    border-color: rgba(241, 239, 235, 0.32);
+    background: #101010;
+}
+
+.logo-image-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 128px;
+}
+
+.logo-sprite {
+    display: block;
+    width: min(100%, 128px);
+    aspect-ratio: 1 / 1;
+    background-image: url("public/logos/logos_sprite.png");
+    background-repeat: no-repeat;
+    background-size: 400% 300%;
+}
+
+.logo-sprite-0 { background-position: 0% 0%; }
+.logo-sprite-1 { background-position: 33.3333% 0%; }
+.logo-sprite-2 { background-position: 66.6667% 0%; }
+.logo-sprite-3 { background-position: 100% 0%; }
+.logo-sprite-4 { background-position: 0% 50%; }
+.logo-sprite-5 { background-position: 33.3333% 50%; }
+.logo-sprite-6 { background-position: 66.6667% 50%; }
+.logo-sprite-7 { background-position: 100% 50%; }
+.logo-sprite-8 { background-position: 0% 100%; }
+.logo-sprite-9 { background-position: 33.3333% 100%; }
+.logo-sprite-10 { background-position: 66.6667% 100%; }
+
+.logo-item figcaption {
+    margin-top: 18px;
+    color: #a9a49c;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.13em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+@media (max-width: 1000px) {
+    .logos-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .logo-item {
+        min-height: 210px;
+    }
+}
+
+@media (max-width: 640px) {
+    .logos-section {
+        padding: 4.5rem 1rem;
+    }
+
+    .logos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 2.25rem;
+    }
+
+    .logo-item {
+        min-height: 190px;
+        padding: 15px 12px;
+    }
+
+    .logo-item figcaption {
+        margin-top: 12px;
+        font-size: 9px;
+        letter-spacing: 0.09em;
+    }
+}
