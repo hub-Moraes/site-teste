@@ -2141,3 +2141,63 @@ nav {
         padding-right: 0;
     }
 }
+
+
+/* =========================================================
+   PROJECT SHOWCASE — CLEARANCE FROM FIXED HEADER LOGO
+   Desloca a faixa lateral para a direita, aproxima o título
+   da imagem e mantém o carrossel rente à borda direita.
+========================================================= */
+
+.project-showcase {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding-left: clamp(64px, 5.5vw, 76px);
+    padding-right: 0;
+}
+
+.project-showcase-rail {
+    justify-content: flex-end;
+    padding-right: 8px;
+}
+
+.project-showcase-main,
+.project-carousel {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .project-showcase {
+        grid-template-columns: 40px minmax(0, 1fr);
+        padding-left: 56px;
+        padding-right: 0;
+    }
+
+    .project-showcase-rail {
+        padding-right: 6px;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase {
+        grid-template-columns: 34px minmax(0, 1fr);
+        padding-left: 48px;
+        padding-right: 0;
+    }
+
+    .project-showcase-rail {
+        padding-right: 5px;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase {
+        grid-template-columns: 30px minmax(0, 1fr);
+        padding-left: 42px;
+        padding-right: 0;
+    }
+
+    .project-showcase-rail {
+        padding-right: 4px;
+    }
+}
