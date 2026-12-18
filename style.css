@@ -2585,3 +2585,73 @@ nav {
         gap: 1.75rem;
     }
 }
+
+
+/* =========================================================
+   FIX — PREVENT EDITORIAL COLUMN CLIPPING
+   Explicit grid layout, narrower columns and reduced gutter.
+========================================================= */
+
+.project-showcase-main {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.project-showcase-rail {
+    z-index: 0;
+}
+
+.project-showcase-caption {
+    position: relative;
+    z-index: 2;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    align-items: start;
+    justify-content: start;
+    column-gap: 44px;
+    row-gap: 28px;
+    width: min(calc(100vw - 96px), 764px);
+    max-width: 764px;
+    min-width: 0;
+}
+
+.project-showcase-text-column {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 360px;
+    overflow: visible;
+}
+
+.project-showcase-column-title,
+.project-showcase-column-copy {
+    max-width: 100%;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-caption {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 30px;
+        width: min(calc(100vw - 96px), 720px);
+        max-width: 720px;
+    }
+
+    .project-showcase-text-column {
+        max-width: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-showcase-caption {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+        row-gap: 28px;
+        width: calc(100vw - 96px);
+        max-width: 560px;
+    }
+}
