@@ -261,6 +261,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         id="project-${projectIndex + 1}"
                         aria-label="${safeTitle} — projeto ${projectIndex + 1}"
                     >
+                        <aside class="project-showcase-rail" aria-label="Projeto">
+                            <h2 class="project-showcase-rail-title">${safeTitle}</h2>
+                        </aside>
                         <div class="project-showcase-main">
                             <div
                                 class="project-carousel"
