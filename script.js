@@ -199,10 +199,11 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     /* =========================================
-       CARROSSEIS INDEPENDENTES DOS PROJETOS
+       PROJECT CARDS AND PROJECT DETAIL PAGE
     ========================================= */
 
     const projectsShowcase = document.getElementById("projectsShowcase");
+    const projectDetail = document.getElementById("projectDetail");
 
     function escapeHTML(value) {
         return String(value ?? "").replace(/[&<>"']/g, (character) => {
@@ -213,262 +214,115 @@ document.addEventListener("DOMContentLoaded", () => {
                 '"': "&quot;",
                 "'": "&#39;",
             };
-
             return entities[character];
         });
     }
 
+    function getProjectSlug(project) {
+        return project.title.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
     function getProjectMedia(project) {
         return (project.gallery || []).filter(
-            (source, index, sources) =>
-                Boolean(source) && sources.indexOf(source) === index,
+            (source, index, sources) => Boolean(source) && sources.indexOf(source) === index,
         );
     }
 
-    function createProjectSlide(source, project, index) {
-        const safeSource = escapeHTML(source);
-        const safeTitle = escapeHTML(project.title);
-        const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(source);
-        const activeClass = index === 0 ? " is-active" : "";
-        const ariaHidden = index === 0 ? "false" : "true";
-
-        const media = isVideo
-            ? `<video
-                    src="${safeSource}"
-                    loop
-                    playsinline
-                    preload="metadata"
-                    aria-label="Vídeo do projeto ${safeTitle}"
-                ></video>
-                <button class="project-video-sound" type="button" aria-label="Desativar som do vídeo" aria-pressed="true" title="Desativar som">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
-                        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
-                        <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
-                    </svg>
-                </button>`
-            : `<img
-                    src="${safeSource}"
-                    alt="${safeTitle} — material ${index + 1}"
-                    loading="${index === 0 ? "eager" : "lazy"}"
-                />`;
-
-        return `<div
-            class="project-carousel-slide${activeClass}"
-            data-slide-index="${index}"
-            aria-hidden="${ariaHidden}"
-        >${media}</div>`;
+    function isVideoSource(source) {
+        return /\.(mp4|webm|ogg)(\?.*)?$/i.test(source);
     }
 
-    function renderProjectShowcase() {
+    function renderProjectCards() {
         if (!projectsShowcase) return;
 
-        projectsShowcase.innerHTML = projectsData
-            .map((project, projectIndex) => {
-                const media = getProjectMedia(project);
+        projectsShowcase.innerHTML = projectsData.map((project, projectIndex) => {
+            const media = getProjectMedia(project);
+            const cover = media.find((source) => !isVideoSource(source));
+            if (!cover) return "";
 
-                if (media.length === 0) return "";
+            const title = escapeHTML(project.title);
+            const year = escapeHTML(project.year);
+            const slug = encodeURIComponent(getProjectSlug(project));
 
-                const safeTitle = escapeHTML(project.title);
-                const safeYear = escapeHTML(project.year);
-
-                return `
-                    <article
-                        class="project-showcase"
-                        id="project-${projectIndex + 1}"
-                        aria-label="${safeTitle} — projeto ${projectIndex + 1}"
-                    >
-                        <aside class="project-showcase-rail" aria-label="Projeto">
-                            <h2 class="project-showcase-rail-title">${safeTitle}</h2>
-                        </aside>
-                        <div class="project-showcase-main">
-                            <div
-                                class="project-carousel"
-                                data-active-index="0"
-                                tabindex="0"
-                                role="region"
-                                aria-label="Carrossel de materiais do projeto ${safeTitle}"
-                            >
-                                <div class="project-carousel-track">
-                                    ${media
-                                        .map((source, index) =>
-                                            createProjectSlide(
-                                                source,
-                                                project,
-                                                index,
-                                            ),
-                                        )
-                                        .join("")}
-                                </div>
-
-                                <div class="project-carousel-controls">
-                                    <button
-                                        class="project-carousel-arrow is-previous"
-                                        type="button"
-                                        data-direction="-1"
-                                        aria-label="Material anterior de ${safeTitle}"
-                                        hidden
-                                    ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="arrow-outline" d="M15 18 9 12 15 6"/><path class="arrow-inner" d="M15 18 9 12 15 6"/></svg></button>
-                                    <button
-                                        class="project-carousel-arrow is-next"
-                                        type="button"
-                                        data-direction="1"
-                                        aria-label="Próximo material de ${safeTitle}"
-                                    ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="arrow-outline" d="M9 18 15 12 9 6"/><path class="arrow-inner" d="M9 18 15 12 9 6"/></svg></button>
-                                </div>
-                            </div>
-
-                            <div class="project-showcase-caption">
-                                <div class="project-showcase-text-column">
-                                    <p class="project-showcase-column-copy">${escapeHTML(project.description)}</p>
-                                </div>
-                                <span class="project-showcase-timeline-year" aria-label="Ano ${safeYear}">${safeYear}</span>
-                            </div>
+            return `
+                <article class="project-card reveal">
+                    <a class="project-card-link" href="project.html?project=${slug}" aria-label="View ${title} project">
+                        <div class="project-card-image-wrap">
+                            <img src="${escapeHTML(cover)}" alt="${title} project cover" loading="${projectIndex < 2 ? "eager" : "lazy"}">
+                            <span class="project-card-open" aria-hidden="true">View project <span>↗</span></span>
                         </div>
-                    </article>
-                `;
-            })
-            .join("");
+                        <div class="project-card-meta">
+                            <h2>${title}</h2>
+                            <span>${year}</span>
+                        </div>
+                    </a>
+                </article>
+            `;
+        }).join("");
 
-        projectsShowcase
-            .querySelectorAll(".project-carousel")
-            .forEach((carousel) => {
-                const slides = Array.from(
-                    carousel.querySelectorAll(".project-carousel-slide"),
-                );
-
-                carousel.querySelectorAll(".project-video-sound").forEach((button) => {
-                    const video = button.closest(".project-carousel-slide")?.querySelector("video");
-                    if (!video) return;
-
-                    // O som começa habilitado; o usuário pode silenciá-lo pelo botão.
-                    video.muted = false;
-
-                    button.addEventListener("click", () => {
-                        video.muted = !video.muted;
-                        const soundEnabled = !video.muted;
-                        button.setAttribute("aria-pressed", String(soundEnabled));
-                        button.setAttribute("aria-label", soundEnabled ? "Desativar som do vídeo" : "Ativar som do vídeo");
-                        button.title = soundEnabled ? "Desativar som" : "Ativar som";
-                        button.innerHTML = soundEnabled
-                            ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>`
-                            : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>`;
-                    });
-                });
-
-                if (slides.length <= 1) {
-                    carousel
-                        .querySelectorAll(".project-carousel-arrow")
-                        .forEach((button) => (button.hidden = true));
-                }
-
-                function showSlide(nextIndex) {
-                    if (slides.length === 0) return;
-
-                    const normalizedIndex =
-                        (nextIndex + slides.length) % slides.length;
-
-                    slides.forEach((slide, index) => {
-                        const isActive = index === normalizedIndex;
-                        const video = slide.querySelector("video");
-
-                        slide.classList.toggle("is-active", isActive);
-                        slide.setAttribute("aria-hidden", String(!isActive));
-
-                        if (video) {
-                            if (isActive) {
-                                // Reinicia o vídeo sempre que seu slide volta a ficar ativo.
-                                video.currentTime = 0;
-                                const playPromise = video.play();
-
-                                if (
-                                    playPromise &&
-                                    typeof playPromise.catch === "function"
-                                ) {
-                                    playPromise.catch(() => {
-                                        // O carrossel continua utilizável mesmo sem autoplay.
-                                    });
-                                }
-                            } else {
-                                video.pause();
-                            }
-                        }
-                    });
-
-                    carousel.dataset.activeIndex = String(normalizedIndex);
-
-                    const previousArrow = carousel.querySelector(
-                        ".project-carousel-arrow.is-previous",
-                    );
-                    if (previousArrow) {
-                        previousArrow.hidden = normalizedIndex === 0;
-                    }
-                }
-
-                carousel
-                    .querySelectorAll(".project-carousel-arrow")
-                    .forEach((arrow) => {
-                        arrow.addEventListener("click", () => {
-                            const currentIndex = Number(
-                                carousel.dataset.activeIndex || 0,
-                            );
-                            const direction = Number(
-                                arrow.dataset.direction || 1,
-                            );
-
-                            showSlide(currentIndex + direction);
-                        });
-                    });
-
-                carousel.addEventListener("keydown", (event) => {
-                    if (
-                        event.key !== "ArrowLeft" &&
-                        event.key !== "ArrowRight"
-                    ) {
-                        return;
-                    }
-
-                    event.preventDefault();
-
-                    const currentIndex = Number(
-                        carousel.dataset.activeIndex || 0,
-                    );
-
-                    showSlide(
-                        currentIndex + (event.key === "ArrowRight" ? 1 : -1),
-                    );
-                });
-
-                let touchStartX = 0;
-
-                carousel.addEventListener(
-                    "touchstart",
-                    (event) => {
-                        touchStartX = event.changedTouches[0]?.screenX || 0;
-                    },
-                    { passive: true },
-                );
-
-                carousel.addEventListener(
-                    "touchend",
-                    (event) => {
-                        const touchEndX = event.changedTouches[0]?.screenX || 0;
-                        const distance = touchEndX - touchStartX;
-
-                        if (Math.abs(distance) < 45) return;
-
-                        const currentIndex = Number(
-                            carousel.dataset.activeIndex || 0,
-                        );
-
-                        showSlide(currentIndex + (distance < 0 ? 1 : -1));
-                    },
-                    { passive: true },
-                );
-
-                showSlide(0);
-            });
+        projectsShowcase.querySelectorAll(".reveal").forEach((element) => {
+            if (element.getBoundingClientRect().top < window.innerHeight) {
+                element.classList.add("active");
+            }
+        });
     }
 
-    renderProjectShowcase();
+    function renderProjectDetail() {
+        if (!projectDetail) return;
+
+        const requestedSlug = new URLSearchParams(window.location.search).get("project");
+        const project = projectsData.find((item) => getProjectSlug(item) === requestedSlug);
+
+        if (!project) {
+            projectDetail.innerHTML = `
+                <section class="project-not-found">
+                    <p>PROJECT NOT FOUND</p>
+                    <h1>This project is unavailable.</h1>
+                    <a href="index.html#projects">Back to all projects ↗</a>
+                </section>
+            `;
+            return;
+        }
+
+        const title = escapeHTML(project.title);
+        const year = escapeHTML(project.year);
+        const media = getProjectMedia(project);
+
+        document.title = `${project.title} | Lucas Moraes`;
+        projectDetail.innerHTML = `
+            <header class="project-detail-header">
+                <a class="project-back-link" href="index.html#projects">← All projects</a>
+                <span class="project-detail-index">${year}</span>
+            </header>
+            <section class="project-detail-intro">
+                <p class="project-detail-eyebrow">SELECTED PROJECT / ${year}</p>
+                <h1>${title}</h1>
+                <p class="project-detail-description">${escapeHTML(project.description)}</p>
+            </section>
+            <section class="project-detail-gallery" aria-label="${title} project gallery">
+                ${media.map((source, index) => {
+                    const safeSource = escapeHTML(source);
+                    if (isVideoSource(source)) {
+                        return `
+                            <figure class="project-detail-media project-detail-video">
+                                <video src="${safeSource}" controls playsinline preload="metadata" aria-label="${title} project video ${index + 1}"></video>
+                            </figure>
+                        `;
+                    }
+                    return `
+                        <figure class="project-detail-media">
+                            <img src="${safeSource}" alt="${title} — project image ${index + 1}" loading="lazy">
+                        </figure>
+                    `;
+                }).join("")}
+            </section>
+            <footer class="project-detail-footer">
+                <a href="index.html#projects">← Back to selected projects</a>
+                <a href="index.html#contact">Get in touch ↗</a>
+            </footer>
+        `;
+    }
+
+    renderProjectCards();
+    renderProjectDetail();
 });
