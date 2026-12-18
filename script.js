@@ -106,9 +106,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "O projeto parte da construção de uma linguagem própria, capaz de traduzir ideias e posicionamento em uma presença visual reconhecível. Tipografia e direção de arte se articulam em um sistema coeso, pensado para manter consistência em diferentes contextos, do ambiente digital às aplicações físicas.",
             cover: "public/purpose/writing/animacao.mp4",
             gallery: [
-                "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1400&q=85",
+                "public/purpose/capa.jpg",
+                "public/purpose/fast-space-food/animacao.mp4",
+                "public/purpose/fast-space-food/amostra1.jpg",
             ],
         },
         {
@@ -275,7 +275,11 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <div class="project-carousel-track">
                                     ${media
                                         .map((source, index) =>
-                                            createProjectSlide(source, project, index),
+                                            createProjectSlide(
+                                                source,
+                                                project,
+                                                index,
+                                            ),
                                         )
                                         .join("")}
                                 </div>
@@ -309,111 +313,124 @@ document.addEventListener("DOMContentLoaded", () => {
             })
             .join("");
 
-        projectsShowcase.querySelectorAll(".project-carousel").forEach((carousel) => {
-            const slides = Array.from(
-                carousel.querySelectorAll(".project-carousel-slide"),
-            );
-
-            if (slides.length <= 1) {
-                carousel
-                    .querySelectorAll(".project-carousel-arrow")
-                    .forEach((button) => (button.hidden = true));
-            }
-
-            function showSlide(nextIndex) {
-                if (slides.length === 0) return;
-
-                const normalizedIndex =
-                    (nextIndex + slides.length) % slides.length;
-
-                slides.forEach((slide, index) => {
-                    const isActive = index === normalizedIndex;
-                    const video = slide.querySelector("video");
-
-                    slide.classList.toggle("is-active", isActive);
-                    slide.setAttribute("aria-hidden", String(!isActive));
-
-                    if (video) {
-                        if (isActive) {
-                            const playPromise = video.play();
-
-                            if (playPromise && typeof playPromise.catch === "function") {
-                                playPromise.catch(() => {
-                                    // O carrossel continua utilizável mesmo sem autoplay.
-                                });
-                            }
-                        } else {
-                            video.pause();
-                        }
-                    }
-                });
-
-                carousel.dataset.activeIndex = String(normalizedIndex);
-
-                const previousArrow = carousel.querySelector(".project-carousel-arrow.is-previous");
-                if (previousArrow) {
-                    previousArrow.hidden = normalizedIndex === 0;
-                }
-            }
-
-            carousel
-                .querySelectorAll(".project-carousel-arrow")
-                .forEach((arrow) => {
-                    arrow.addEventListener("click", () => {
-                        const currentIndex = Number(
-                            carousel.dataset.activeIndex || 0,
-                        );
-                        const direction = Number(arrow.dataset.direction || 1);
-
-                        showSlide(currentIndex + direction);
-                    });
-                });
-
-            carousel.addEventListener("keydown", (event) => {
-                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
-                    return;
-                }
-
-                event.preventDefault();
-
-                const currentIndex = Number(
-                    carousel.dataset.activeIndex || 0,
+        projectsShowcase
+            .querySelectorAll(".project-carousel")
+            .forEach((carousel) => {
+                const slides = Array.from(
+                    carousel.querySelectorAll(".project-carousel-slide"),
                 );
 
-                showSlide(currentIndex + (event.key === "ArrowRight" ? 1 : -1));
-            });
+                if (slides.length <= 1) {
+                    carousel
+                        .querySelectorAll(".project-carousel-arrow")
+                        .forEach((button) => (button.hidden = true));
+                }
 
-            let touchStartX = 0;
+                function showSlide(nextIndex) {
+                    if (slides.length === 0) return;
 
-            carousel.addEventListener(
-                "touchstart",
-                (event) => {
-                    touchStartX = event.changedTouches[0]?.screenX || 0;
-                },
-                { passive: true },
-            );
+                    const normalizedIndex =
+                        (nextIndex + slides.length) % slides.length;
 
-            carousel.addEventListener(
-                "touchend",
-                (event) => {
-                    const touchEndX = event.changedTouches[0]?.screenX || 0;
-                    const distance = touchEndX - touchStartX;
+                    slides.forEach((slide, index) => {
+                        const isActive = index === normalizedIndex;
+                        const video = slide.querySelector("video");
 
-                    if (Math.abs(distance) < 45) return;
+                        slide.classList.toggle("is-active", isActive);
+                        slide.setAttribute("aria-hidden", String(!isActive));
+
+                        if (video) {
+                            if (isActive) {
+                                const playPromise = video.play();
+
+                                if (
+                                    playPromise &&
+                                    typeof playPromise.catch === "function"
+                                ) {
+                                    playPromise.catch(() => {
+                                        // O carrossel continua utilizável mesmo sem autoplay.
+                                    });
+                                }
+                            } else {
+                                video.pause();
+                            }
+                        }
+                    });
+
+                    carousel.dataset.activeIndex = String(normalizedIndex);
+
+                    const previousArrow = carousel.querySelector(
+                        ".project-carousel-arrow.is-previous",
+                    );
+                    if (previousArrow) {
+                        previousArrow.hidden = normalizedIndex === 0;
+                    }
+                }
+
+                carousel
+                    .querySelectorAll(".project-carousel-arrow")
+                    .forEach((arrow) => {
+                        arrow.addEventListener("click", () => {
+                            const currentIndex = Number(
+                                carousel.dataset.activeIndex || 0,
+                            );
+                            const direction = Number(
+                                arrow.dataset.direction || 1,
+                            );
+
+                            showSlide(currentIndex + direction);
+                        });
+                    });
+
+                carousel.addEventListener("keydown", (event) => {
+                    if (
+                        event.key !== "ArrowLeft" &&
+                        event.key !== "ArrowRight"
+                    ) {
+                        return;
+                    }
+
+                    event.preventDefault();
 
                     const currentIndex = Number(
                         carousel.dataset.activeIndex || 0,
                     );
 
-                    showSlide(currentIndex + (distance < 0 ? 1 : -1));
-                },
-                { passive: true },
-            );
+                    showSlide(
+                        currentIndex + (event.key === "ArrowRight" ? 1 : -1),
+                    );
+                });
 
-            showSlide(0);
-        });
+                let touchStartX = 0;
+
+                carousel.addEventListener(
+                    "touchstart",
+                    (event) => {
+                        touchStartX = event.changedTouches[0]?.screenX || 0;
+                    },
+                    { passive: true },
+                );
+
+                carousel.addEventListener(
+                    "touchend",
+                    (event) => {
+                        const touchEndX = event.changedTouches[0]?.screenX || 0;
+                        const distance = touchEndX - touchStartX;
+
+                        if (Math.abs(distance) < 45) return;
+
+                        const currentIndex = Number(
+                            carousel.dataset.activeIndex || 0,
+                        );
+
+                        showSlide(currentIndex + (distance < 0 ? 1 : -1));
+                    },
+                    { passive: true },
+                );
+
+                showSlide(0);
+            });
     }
 
     renderProjectShowcase();
-
 });
