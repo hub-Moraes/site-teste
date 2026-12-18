@@ -4052,7 +4052,7 @@ nav {
 
 /* Compact header spacing while keeping the logo and menu aligned. */
 #siteHeader.site-header {
-    padding-top: 1rem !important;
+    padding-top: 2rem !important;
     padding-bottom: 0.35rem !important;
 }
 
