@@ -117,7 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "public/purpose/fast-space-food/IMG_6478-2.jpg",
                 "public/purpose/fast-space-food/IMG_6491-2.jpg",
                 "public/purpose/fast-space-food/IMG_6506-2.jpg",
-                "public/purpose/fast-space-food/amostra.jpg",
                 "public/purpose/fast-space-food/amostra1.jpg",
                 "public/purpose/fast-space-food/animacao.mp4",
                 "public/purpose/fast-space-food/dedos-marcianos.png",
@@ -134,8 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "public/purpose/fast-space-food/pirulito.png",
                 "public/purpose/fast-space-food/sopa-astronauta.png",
                 "public/purpose/skate/video.mp4",
-                "public/purpose/writing/animacao.mp4",
-                "public/purpose/writing/amostra1.jpg",
             ],
         },
         {
