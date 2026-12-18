@@ -5034,3 +5034,15 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
         width: 96% !important;
     }
 }
+
+
+/* PROJECT SHOWCASE — BRING THE VERTICAL TITLE CLOSER TO THE COVER */
+.project-showcase-rail-title {
+    transform: translateX(10px) rotate(180deg) !important;
+}
+
+@media (max-width: 600px) {
+    .project-showcase-rail-title {
+        transform: translateX(7px) rotate(180deg) !important;
+    }
+}
