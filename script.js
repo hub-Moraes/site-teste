@@ -227,12 +227,15 @@ document.addEventListener("DOMContentLoaded", () => {
                         <h2 class="project-showcase-rail-title">${title}</h2>
                     </aside>
                     <div class="project-showcase-main">
-                        <a class="project-cover-link" href="projects/${slug}.html" aria-label="View ${title} project">
-                            <div class="project-cover-image">
-                                ${coverMarkup}
-                                <span class="project-cover-cta">View project <span>↗</span></span>
-                            </div>
-                        </a>
+                        <div class="project-cover-frame">
+                            <a class="project-cover-link" href="projects/${slug}.html" aria-label="View ${title} project">
+                                <div class="project-cover-image">
+                                    ${coverMarkup}
+                                    <span class="project-cover-cta">View project <span>↗</span></span>
+                                </div>
+                            </a>
+                            ${coverIsVideo ? '<button class="project-cover-sound" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5-6"></path></svg></button>' : ""}
+                        </div>
                         <div class="project-showcase-caption">
                             <div class="project-showcase-text-column">
                                 <p class="project-showcase-column-copy">${escapeHTML(project.description)}</p>
@@ -243,6 +246,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 </article>
             `;
         }).join("");
+
+        projectsShowcase.querySelectorAll(".project-cover-sound").forEach((button) => {
+            button.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                const video = button.closest(".project-cover-frame")?.querySelector("video");
+                if (!video) return;
+                video.muted = !video.muted;
+                button.setAttribute("aria-pressed", String(!video.muted));
+                button.setAttribute("aria-label", video.muted ? "Activate sound" : "Mute sound");
+                button.setAttribute("title", video.muted ? "Activate sound" : "Mute sound");
+                button.innerHTML = video.muted
+                    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5-6"></path></svg>'
+                    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
+            });
+        });
     }
 
     function renderProjectDetail() {
