@@ -292,15 +292,9 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <button
                                         class="project-carousel-arrow"
                                         type="button"
-                                        data-direction="-1"
-                                        aria-label="Material anterior de ${safeTitle}"
-                                    >&#8249;</button>
-                                    <button
-                                        class="project-carousel-arrow"
-                                        type="button"
                                         data-direction="1"
                                         aria-label="Próximo material de ${safeTitle}"
-                                    >&#8250;</button>
+                                    >&#8594;</button>
                                 </div>
                             </div>
 
@@ -360,20 +354,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 carousel.dataset.activeIndex = String(normalizedIndex);
+
+                const nextArrow = carousel.querySelector(".project-carousel-arrow");
+                if (nextArrow) {
+                    nextArrow.classList.toggle("is-left", normalizedIndex > 0);
+                }
             }
 
-            carousel
-                .querySelectorAll(".project-carousel-arrow")
-                .forEach((button) => {
-                    button.addEventListener("click", () => {
-                        const currentIndex = Number(
-                            carousel.dataset.activeIndex || 0,
-                        );
-                        const direction = Number(button.dataset.direction || 1);
+            const nextArrow = carousel.querySelector(".project-carousel-arrow");
 
-                        showSlide(currentIndex + direction);
-                    });
+            if (nextArrow) {
+                nextArrow.addEventListener("click", () => {
+                    const currentIndex = Number(
+                        carousel.dataset.activeIndex || 0,
+                    );
+
+                    showSlide(currentIndex + 1);
                 });
+            }
 
             carousel.addEventListener("keydown", (event) => {
                 if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
