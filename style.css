@@ -3960,3 +3960,75 @@ nav {
         letter-spacing: 0.09em;
     }
 }
+
+
+/* =========================================================
+   HEADER FIXED + TYPOGRAPHY AND PROJECT IMAGE POSITION
+========================================================= */
+
+/* Keep the site header attached to the viewport while scrolling. */
+nav.fixed {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 110 !important;
+}
+
+/* Move the project artwork farther to the right on desktop. */
+@media (min-width: 901px) {
+    .project-showcase {
+        padding-left: clamp(84px, 7vw, 112px) !important;
+        padding-right: 0 !important;
+    }
+}
+
+/* Use the site's main sans-serif typeface throughout project metadata. */
+.project-showcase-rail-title {
+    font-family: "Inter", sans-serif !important;
+    font-size: clamp(15px, 1.05vw, 18px) !important;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.project-showcase-column-copy,
+.project-showcase-column-copy::first-letter,
+.project-showcase-caption > .project-showcase-timeline-year {
+    font-family: "Inter", sans-serif !important;
+}
+
+.project-showcase-column-copy {
+    font-weight: 400;
+    letter-spacing: -0.015em;
+}
+
+.project-showcase-column-copy::first-letter {
+    font-weight: 600;
+}
+
+.project-showcase-caption > .project-showcase-timeline-year {
+    font-size: 3.45em;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-rail-title {
+        font-size: 14px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase-rail-title {
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase-rail-title {
+        font-size: 11px !important;
+    }
+}
