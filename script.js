@@ -294,13 +294,16 @@ document.addEventListener("DOMContentLoaded", () => {
                                 </div>
                             </div>
 
-                            <div class="project-showcase-caption">
-                                <div class="project-showcase-text-column">
-                                    <p class="project-showcase-column-copy">${escapeHTML(project.description)}</p>
-                                </div>
+                            <div class="project-showcase-year-row">
                                 <div class="project-showcase-timeline-marker" aria-label="Ano ${safeYear}">
                                     <span class="project-showcase-timeline-dot" aria-hidden="true"></span>
                                     <span class="project-showcase-timeline-year">${safeYear}</span>
+                                </div>
+                            </div>
+
+                            <div class="project-showcase-caption">
+                                <div class="project-showcase-text-column">
+                                    <p class="project-showcase-column-copy">${escapeHTML(project.description)}</p>
                                 </div>
                             </div>
                         </div>
