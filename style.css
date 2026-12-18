@@ -4107,3 +4107,13 @@ nav {
 .logo-item {
     transition: none;
 }
+
+
+/* Logos section heading — right aligned and matched to the site's Inter typography. */
+.logos-header h2 {
+    align-self: flex-end;
+    text-align: right;
+    font-family: "Inter", sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.075em;
+}
