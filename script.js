@@ -261,7 +261,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 const safeTitle = escapeHTML(project.title);
                 const safeCategory = escapeHTML(project.category);
                 const safeDescription = escapeHTML(project.description);
-                const totalSlides = String(media.length).padStart(2, "0");
 
                 return `
                     <article
@@ -303,11 +302,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                         aria-label="Próximo material de ${safeTitle}"
                                     >&#8250;</button>
                                 </div>
-
-                                <span
-                                    class="project-carousel-count"
-                                    aria-live="polite"
-                                >01 / ${totalSlides}</span>
                             </div>
 
                             <div class="project-showcase-caption">
@@ -330,7 +324,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const slides = Array.from(
                 carousel.querySelectorAll(".project-carousel-slide"),
             );
-            const counter = carousel.querySelector(".project-carousel-count");
 
             if (slides.length <= 1) {
                 carousel
@@ -367,11 +360,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 carousel.dataset.activeIndex = String(normalizedIndex);
-
-                if (counter) {
-                    counter.textContent =
-                        `${String(normalizedIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
-                }
             }
 
             carousel
