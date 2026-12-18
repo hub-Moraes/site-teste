@@ -1858,3 +1858,252 @@ nav {
         transition: none;
     }
 }
+
+
+/* =========================================================
+   PROJECT SHOWCASE — DARK EDITORIAL REFINEMENT
+========================================================= */
+
+#projects.projects-showcase-section {
+    background: #050505;
+    color: #f1efeb;
+}
+
+#projects.projects-showcase-section .projects-container,
+.projects-showcase {
+    background: #050505;
+}
+
+.project-showcase {
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: start;
+    width: min(100%, 1680px);
+    min-height: 0;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 4vw, 4rem)
+        clamp(4rem, 7vw, 7rem) 0;
+    background: #050505;
+    color: #f1efeb;
+    border: 0;
+}
+
+.project-showcase-rail {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    align-self: stretch;
+    min-height: 1px;
+    padding: 0;
+    background: #050505;
+}
+
+.project-showcase-rail-title {
+    position: relative;
+    top: 0;
+    max-height: none;
+    margin: 0;
+    color: #e9e5df;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(12px, 0.82vw, 15px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-align: center;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.project-showcase-main {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.project-carousel {
+    width: 100%;
+    height: clamp(340px, 70svh, 740px);
+    min-height: 0;
+    max-height: 740px;
+    background: #151515;
+}
+
+.project-carousel-slide img,
+.project-carousel-slide video {
+    object-fit: cover;
+    object-position: center;
+}
+
+.project-carousel-arrow {
+    background: rgba(8, 8, 8, 0.42);
+    color: #f4f1eb;
+}
+
+.project-carousel-arrow:hover {
+    background: rgba(8, 8, 8, 0.72);
+}
+
+.project-carousel-arrow:focus-visible {
+    outline-color: #f4f1eb;
+}
+
+.project-carousel-count {
+    background: rgba(8, 8, 8, 0.56);
+    color: #f4f1eb;
+}
+
+.project-showcase-caption {
+    display: block;
+    max-width: 100%;
+    padding: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+    color: #f1efeb;
+}
+
+.project-showcase-copy {
+    width: min(100%, 760px);
+    max-width: 760px;
+    margin: 0;
+    text-align: left;
+}
+
+.project-showcase-category {
+    margin: 0 0 13px;
+    color: #99938a;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.project-showcase-description {
+    margin: 0;
+    color: #dedbd5;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(16px, 1.25vw, 19px);
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: 0.002em;
+    text-align: left;
+    text-wrap: pretty;
+}
+
+.project-showcase-description::first-letter {
+    float: left;
+    margin: 0.1em 0.12em 0 0;
+    color: #f1efeb;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.25em;
+    font-weight: 400;
+    line-height: 0.78;
+}
+
+.project-showcase-meta {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    .project-showcase {
+        grid-template-columns: 58px minmax(0, 1fr);
+        padding: 2.5rem 1.5rem 4rem 0;
+    }
+
+    .project-carousel {
+        height: clamp(330px, 64svh, 620px);
+    }
+
+    .project-showcase-copy {
+        max-width: 680px;
+    }
+
+    .project-showcase-description {
+        font-size: clamp(15px, 2vw, 18px);
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase {
+        grid-template-columns: 44px minmax(0, 1fr);
+        padding: 1.5rem 0.75rem 3.25rem 0;
+    }
+
+    .project-showcase-rail {
+        padding: 0;
+    }
+
+    .project-showcase-rail-title {
+        font-size: 10px;
+        line-height: 1.15;
+    }
+
+    .project-carousel {
+        height: clamp(280px, 56svh, 480px);
+        min-height: 280px;
+    }
+
+    .project-carousel-controls {
+        top: 10px;
+        right: 10px;
+        gap: 5px;
+    }
+
+    .project-carousel-arrow {
+        width: 35px;
+        height: 35px;
+        font-size: 21px;
+    }
+
+    .project-carousel-count {
+        right: 10px;
+        bottom: 10px;
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .project-showcase-caption {
+        padding-top: 1.25rem;
+    }
+
+    .project-showcase-category {
+        margin-bottom: 9px;
+        font-size: 8px;
+    }
+
+    .project-showcase-description {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .project-showcase-description::first-letter {
+        font-size: 2.8em;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase {
+        grid-template-columns: 38px minmax(0, 1fr);
+        padding-right: 0.5rem;
+    }
+
+    .project-carousel {
+        height: 54svh;
+        min-height: 260px;
+    }
+
+    .project-showcase-rail-title {
+        font-size: 9px;
+    }
+
+    .project-showcase-description {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-carousel-slide,
+    .project-carousel-arrow {
+        transition: none;
+    }
+}
