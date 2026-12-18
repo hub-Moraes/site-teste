@@ -2402,3 +2402,101 @@ nav {
         transition: none;
     }
 }
+
+
+/* =========================================================
+   PROJECT DESCRIPTION — TWO-COLUMN EDITORIAL LAYOUT
+   Títulos em sans bold, textos em serif, identidade escura.
+========================================================= */
+
+.project-showcase-caption {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(28px, 5.5vw, 88px);
+    width: min(100%, 1320px);
+    max-width: 1320px;
+    margin: 0;
+    padding: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+    color: #f1efeb;
+}
+
+.project-showcase-text-column {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.project-showcase-column-title {
+    margin: 0 0 clamp(16px, 2vw, 24px);
+    color: #f1efeb;
+    font-family: "Inter", sans-serif;
+    font-size: clamp(12px, 1.05vw, 16px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.project-showcase-column-copy {
+    margin: 0;
+    color: #dedbd5;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(18px, 1.45vw, 23px);
+    font-weight: 400;
+    line-height: 1.58;
+    letter-spacing: 0;
+    text-align: left;
+    text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-caption {
+        gap: clamp(24px, 4vw, 42px);
+        padding-top: 2.25rem;
+    }
+
+    .project-showcase-column-title {
+        font-size: 12px;
+        line-height: 1.35;
+    }
+
+    .project-showcase-column-copy {
+        font-size: clamp(17px, 2.1vw, 20px);
+        line-height: 1.55;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-showcase-caption {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        width: 100%;
+        padding-top: 1.75rem;
+    }
+
+    .project-showcase-column-title {
+        margin-bottom: 12px;
+        font-size: 11px;
+    }
+
+    .project-showcase-column-copy {
+        font-size: 19px;
+        line-height: 1.55;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase-caption {
+        gap: 1.6rem;
+    }
+
+    .project-showcase-column-title {
+        font-size: 10px;
+    }
+
+    .project-showcase-column-copy {
+        font-size: 17px;
+        line-height: 1.55;
+    }
+}
