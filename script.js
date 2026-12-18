@@ -107,7 +107,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "public/purpose/capa.jpg",
-                "public/purpose/fast-space-food/FAST SPACE FOOD.jpg",
                 "public/purpose/fast-space-food/IMG_6163-2.jpg",
                 "public/purpose/fast-space-food/IMG_6193-2.jpg",
                 "public/purpose/fast-space-food/IMG_6235-2.jpg",
@@ -247,6 +246,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         projectsShowcase.innerHTML = projectsData.map((project, projectIndex) => {
             const media = getProjectMedia(project);
+        const detailMedia = requestedSlug === "purpose"
+            ? media.filter((source) => source !== "public/purpose/fast-space-food/FAST SPACE FOOD.jpg")
+            : media;
             const cover = media.find((source) => !isVideoSource(source));
             if (!cover) return "";
 
@@ -305,8 +307,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 <a class="project-back-link" href="../index.html#projects"><span class="project-back-chevron" aria-label="Back to all projects">‹</span></a>
                 <h1 class="project-detail-page-title">${title}</h1>
             </header>
+            ${requestedSlug === "purpose" ? `
+                <section class="purpose-collection-intro" aria-label="Fast Space Food collection">
+                    <div class="purpose-collection-image">
+                        <img src="../public/purpose/fast-space-food/FAST SPACE FOOD.jpg" alt="Fast Space Food collection artwork" loading="eager">
+                    </div>
+                    <div class="purpose-collection-copy">
+                        <p class="purpose-collection-eyebrow">Visual identity & campaign</p>
+                        <h2>Fast Space Food</h2>
+                        <p>A playful fast-food universe imagined beyond Earth. The collection brings together an intergalactic visual language, expressive characters and food-inspired graphics, creating a bold and humorous identity across its applications.</p>
+                    </div>
+                </section>
+            ` : ""}
             <section class="project-detail-gallery" aria-label="${title} project gallery">
-                ${media.map((source, index) => {
+                ${detailMedia.map((source, index) => {
                     const safeSource = escapeHTML(source.startsWith("public/") ? "../" + source : source);
                     if (isVideoSource(source)) {
                         if (requestedSlug === "purpose") {
