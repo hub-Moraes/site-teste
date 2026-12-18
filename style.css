@@ -2319,3 +2319,86 @@ nav {
         gap: 10px;
     }
 }
+
+
+/* Setas minimalistas, centralizadas verticalmente e alternando de lado */
+.project-carousel-controls {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: block;
+    pointer-events: none;
+}
+
+.project-carousel-arrow,
+.project-carousel-arrow:hover,
+.project-carousel-arrow:focus,
+.project-carousel-arrow:active {
+    position: absolute;
+    top: 50%;
+    right: clamp(12px, 2.2vw, 30px);
+    left: auto;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1;
+    opacity: 0.62;
+    pointer-events: auto;
+    cursor: pointer;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: translateY(-50%);
+    transition:
+        opacity 180ms ease,
+        color 180ms ease;
+}
+
+.project-carousel-arrow.is-left,
+.project-carousel-arrow.is-left:hover,
+.project-carousel-arrow.is-left:focus,
+.project-carousel-arrow.is-left:active {
+    right: auto;
+    left: clamp(12px, 2.2vw, 30px);
+}
+
+.project-carousel-arrow:hover {
+    color: #ffffff;
+    opacity: 1;
+    transform: translateY(-50%);
+}
+
+.project-carousel-arrow:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .project-carousel-arrow,
+    .project-carousel-arrow:hover,
+    .project-carousel-arrow:focus,
+    .project-carousel-arrow:active {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-carousel-arrow {
+        transition: none;
+    }
+}
