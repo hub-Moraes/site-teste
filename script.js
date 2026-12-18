@@ -290,12 +290,8 @@ document.addEventListener("DOMContentLoaded", () => {
         projectDetail.innerHTML = `
             <header class="project-detail-header">
                 <a class="project-back-link" href="../index.html#projects">← All projects</a>
-                <span class="project-detail-index">${title}</span>
+                <h1 class="project-detail-page-title">${title}</h1>
             </header>
-            <section class="project-detail-intro">
-                <h1>${title}</h1>
-                <p class="project-detail-description">${escapeHTML(project.description)}</p>
-            </section>
             <section class="project-detail-gallery" aria-label="${title} project gallery">
                 ${media.map((source, index) => {
                     const safeSource = escapeHTML(source.startsWith("public/") ? "../" + source : source);
