@@ -131,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "public/purpose/fast-space-food/pc_p.jpg",
                 "public/purpose/fast-space-food/pirulito.png",
                 "public/purpose/fast-space-food/sopa-astronauta.png",
-                "public/purpose/skate/video.mp4",
             ],
         },
         {
@@ -306,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     "IMG_6506-2.jpg","amostra1.jpg","animacao.mp4","dedos-marcianos.png",
                     "espaguete.png","gorro.png","mb_c1.jpg","mb_g1.jpg","mb_m1.jpg",
                     "mb_p.jpg","pc_c.jpg","pc_g.jpg","pc_m.jpg","pc_p.jpg","pirulito.png",
-                    "sopa-astronauta.png"
+                    "sopa-astronauta.png","video.mp4"
                 ]
             },
             {
@@ -329,13 +328,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 cover: "public/purpose/oldschool/IMG_1954.JPG",
                 description: "A photographic collection with an intentionally nostalgic atmosphere. The images focus on texture, character and spontaneous moments, brought together through a consistent art direction.",
                 files: ["IMG_1955.JPG","IMG_9259.jpg","IMG_9264.jpg","IMG_9266.jpg","IMG_9267.jpg","IMG_9272.jpg","IMG_9325.jpg","IMG_9336.jpg","IMG_9338.jpg","IMG_9363.jpg","IMG_9374.jpg","IMG_9379.jpg","IMG_9462.jpg","IMG_9466.jpg"]
-            },
-            {
-                title: "Skate",
-                eyebrow: "Motion & visual culture",
-                cover: "public/purpose/foto1.jpg",
-                description: "A visual study inspired by skate culture, movement and street energy. The collection translates this attitude into a short moving-image piece.",
-                files: ["video.mp4"]
             },
             {
                 title: "Writing",
