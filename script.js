@@ -373,6 +373,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         if (video) {
                             if (isActive) {
+                                // Reinicia o vídeo sempre que seu slide volta a ficar ativo.
+                                video.currentTime = 0;
                                 const playPromise = video.play();
 
                                 if (
