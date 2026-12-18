@@ -101,11 +101,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const projectsData = [
         {
             title: "PURPOSE",
-            category: "Co Fundador, Branding & Direção de Arte",
+            category: "Branding · Direção de arte",
             description:
-                "Desenvolvimento completo de identidade visual, sistema tipográfico e direção de arte para estúdio criativo contemporâneo. O projeto buscou equilibrar formas orgânicas e rigor geométrico para transmitir sofisticação e clareza em pontos de contato físicos e digitais.",
-            client: "Purpose Company",
-            year: "2020",
+                "Mais do que desenhar uma marca, o trabalho foi construir uma linguagem capaz de acompanhar ideias em movimento. Identidade, tipografia e direção de arte se articulam em um sistema visual coeso, pensado para transitar entre experiências digitais e aplicações físicas.",
             cover: "public/purpose/writing/animacao.mp4",
             gallery: [
                 "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=85",
@@ -116,11 +114,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "MISSION X",
-            category: "Design Editorial",
+            category: "Design editorial",
             description:
-                "Direção editorial, grid modular e projeto gráfico para publicação impressa e digital focada em arquitetura minimalista e design industrial. Cada página foi estruturada para valorizar o respiro visual e o ritmo de leitura.",
-            client: "Editora Forma",
-            year: "2026",
+                "Um projeto editorial nasce do encontro entre conteúdo, ritmo e composição. A direção gráfica organiza a informação em uma estrutura modular, explorando tipografia, proporção e espaços de respiro para criar uma leitura fluida, com personalidade da primeira à última página.",
             cover: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
@@ -131,11 +127,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "ORLAE",
-            category: "Interface & Produto",
+            category: "Design digital · Interface",
             description:
-                "Design de interface e sistema de componentes para aplicativo de performance e acompanhamento físico. Foco em microinterações fluidas, hierarquia de informação imediata e modo escuro nativo.",
-            client: "Kinetix Labs",
-            year: "2025",
+                "Uma interface precisa orientar sem interromper. Neste projeto, a linguagem visual e a organização dos componentes trabalham juntas para transformar dados e interações em uma experiência clara, consistente e intuitiva — com atenção especial à hierarquia, à navegação e ao uso em ambiente digital.",
             cover: "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
@@ -145,11 +139,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "LED FORUM",
-            category: "MISSION X",
+            category: "Comunicação visual · Evento",
             description:
-                "Criação de linha de embalagens, rótulos e universo visual para torrefação de cafés especiais. O design combina texturas táteis, tipografia expressiva e códigos cromáticos para diferenciar cada perfil sensorial.",
-            client: "Nômade Torrefação",
-            year: "2025",
+                "Para o LEDForum, a comunicação visual se desdobra em uma linguagem gráfica que acompanha o evento em seus diferentes pontos de contato. A proposta combina clareza de informação e presença visual para apresentar conteúdos, destacar temas e construir uma experiência coerente antes e durante o encontro.",
             cover: "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85",
@@ -160,11 +152,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "SOCIAL MEDIA",
-            category: "Direção Criativa",
+            category: "Social media · Direção criativa",
             description:
-                "Posicionamento visual, direção fotográfica e plataforma digital para escritório de arquitetura contemporânea. O conceito parte da solidez do concreto e da incidência de luz natural sobre superfícies brutas.",
-            client: "Monolith Arquitetura",
-            year: "2025",
+                "Uma presença digital consistente depende de mais do que publicações isoladas. O projeto organiza direção de arte, composição e narrativa em um conjunto de peças que mantém unidade visual enquanto adapta a mensagem aos formatos e ritmos das redes sociais.",
             cover: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1200&q=85",
@@ -174,11 +164,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "SFS FINS",
-            category: "Rebranding",
+            category: "Identidade visual · Aplicações",
             description:
-                "Reposicionamento estratégico de marca para empresa de tecnologia B2B, traduzindo soluções complexas em uma linguagem visual limpa, confiável e orientada à conversão.",
-            client: "Vértice Tech",
-            year: "2024",
+                "A identidade de uma marca também se constrói nos detalhes que chegam ao público. Aqui, o sistema visual se traduz em aplicações e materiais de comunicação, equilibrando consistência, legibilidade e reconhecimento em diferentes suportes.",
             cover: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=85",
@@ -188,11 +176,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "SHOES STREETWEAR",
-            category: "Web Design",
+            category: "Direção de arte · Produto",
             description:
-                "Experiência web imersiva para lançamento de linha de equipamentos de áudio de alta fidelidade. Renderizações de produto integradas à narrativa visual de rolagem.",
-            client: "Solis Acoustics",
-            year: "2024",
+                "Uma apresentação de produto pode carregar a atitude de toda uma cultura. O projeto explora a estética streetwear para aproximar o universo dos sneakers de uma linguagem visual direta, expressiva e conectada ao comportamento urbano.",
             cover: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
@@ -273,8 +259,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (media.length === 0) return "";
 
                 const safeTitle = escapeHTML(project.title);
-                const safeClient = escapeHTML(project.client);
-                const safeYear = escapeHTML(project.year);
                 const safeCategory = escapeHTML(project.category);
                 const safeDescription = escapeHTML(project.description);
                 const totalSlides = String(media.length).padStart(2, "0");
@@ -285,10 +269,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         id="project-${projectIndex + 1}"
                         aria-label="${safeTitle} — projeto ${projectIndex + 1}"
                     >
-                        <aside class="project-showcase-rail">
-                            <span class="project-showcase-rail-title">
-                                ${safeTitle} · ${safeClient} · ${safeYear}
-                            </span>
+                        <aside class="project-showcase-rail" aria-label="Projeto">
+                            <h2 class="project-showcase-rail-title">${safeTitle}</h2>
                         </aside>
 
                         <div class="project-showcase-main">
@@ -336,17 +318,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <p class="project-showcase-description">
                                         ${safeDescription}
                                     </p>
-                                </div>
-
-                                <div class="project-showcase-meta">
-                                    <div class="project-showcase-meta-item">
-                                        <span>Cliente</span>
-                                        <strong>${safeClient}</strong>
-                                    </div>
-                                    <div class="project-showcase-meta-item">
-                                        <span>Ano</span>
-                                        <strong>${safeYear}</strong>
-                                    </div>
                                 </div>
                             </div>
                         </div>
