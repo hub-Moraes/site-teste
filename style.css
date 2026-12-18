@@ -4651,3 +4651,44 @@ nav {
     font-weight: 800 !important;
     letter-spacing: -0.075em !important;
 }
+
+/* PROJECT DETAIL HEADER — BACK LINK LEFT, LARGE TITLE RIGHT */
+.project-detail-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 32px !important;
+    padding: 0 clamp(20px, 5.5vw, 88px) clamp(48px, 7vw, 96px) !important;
+}
+
+.project-detail-page-title {
+    margin: 0 !important;
+    color: #f3f4f6 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: clamp(48px, 10vw, 150px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.075em !important;
+    line-height: 0.88 !important;
+    text-align: right !important;
+    text-transform: uppercase;
+}
+
+.project-detail-intro {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    .project-detail-header {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        gap: 36px !important;
+        padding: 0 16px 40px !important;
+    }
+
+    .project-detail-page-title {
+        width: 100%;
+        font-size: clamp(42px, 13vw, 76px) !important;
+        text-align: left !important;
+        overflow-wrap: anywhere;
+    }
+}
