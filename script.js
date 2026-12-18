@@ -330,7 +330,10 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         const purposeContent = purposeCollections.map((collection, collectionIndex) => {
-            const cover = "../" + collection.cover;
+            const coverSource = collection.cover.startsWith("public/") ? "../" + collection.cover : collection.cover;
+            const coverMarkup = isVideoSource(collection.cover)
+                ? `<video src="${escapeHTML(coverSource)}" autoplay muted loop playsinline preload="metadata" aria-label="${escapeHTML(collection.title)} collection cover"></video>`
+                : `<img src="${escapeHTML(coverSource)}" alt="${escapeHTML(collection.title)} collection cover" loading="${collectionIndex === 0 ? "eager" : "lazy"}">`;
             const gallery = collection.files.map((file) =>
                 renderMedia("public/purpose/" + collection.title.toLowerCase().replace(/ /g, "-") + "/" + file, collection.title, collectionIndex)
             ).join("");
@@ -338,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <section class="purpose-collection-section" aria-label="${escapeHTML(collection.title)} collection">
                     <div class="purpose-collection-intro">
                         <div class="purpose-collection-image">
-                            <img src="${cover}" alt="${escapeHTML(collection.title)} collection cover" loading="${collectionIndex === 0 ? "eager" : "lazy"}">
+                            ${coverMarkup}
                         </div>
                         <div class="purpose-collection-copy">
                             <p class="purpose-collection-eyebrow">${escapeHTML(collection.eyebrow)}</p>
