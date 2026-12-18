@@ -107,30 +107,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "public/purpose/capa.jpg",
-                "public/purpose/fast-space-food/IMG_6163-2.jpg",
-                "public/purpose/fast-space-food/IMG_6193-2.jpg",
-                "public/purpose/fast-space-food/IMG_6235-2.jpg",
-                "public/purpose/fast-space-food/IMG_6249-2.jpg",
-                "public/purpose/fast-space-food/IMG_6460-2.jpg",
-                "public/purpose/fast-space-food/IMG_6465-2.jpg",
-                "public/purpose/fast-space-food/IMG_6478-2.jpg",
-                "public/purpose/fast-space-food/IMG_6491-2.jpg",
-                "public/purpose/fast-space-food/IMG_6506-2.jpg",
-                "public/purpose/fast-space-food/amostra1.jpg",
-                "public/purpose/fast-space-food/animacao.mp4",
-                "public/purpose/fast-space-food/dedos-marcianos.png",
-                "public/purpose/fast-space-food/espaguete.png",
-                "public/purpose/fast-space-food/gorro.png",
-                "public/purpose/fast-space-food/mb_c1.jpg",
-                "public/purpose/fast-space-food/mb_g1.jpg",
-                "public/purpose/fast-space-food/mb_m1.jpg",
-                "public/purpose/fast-space-food/mb_p.jpg",
-                "public/purpose/fast-space-food/pc_c.jpg",
-                "public/purpose/fast-space-food/pc_g.jpg",
-                "public/purpose/fast-space-food/pc_m.jpg",
-                "public/purpose/fast-space-food/pc_p.jpg",
-                "public/purpose/fast-space-food/pirulito.png",
-                "public/purpose/fast-space-food/sopa-astronauta.png",
             ],
         },
         {
@@ -141,8 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=85",
             ],
         },
         {
@@ -153,7 +127,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1200&q=85",
             ],
         },
         {
@@ -164,8 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1400&q=85",
             ],
         },
         {
@@ -176,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
             ],
         },
         {
@@ -187,7 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
             ],
         },
         {
@@ -198,7 +167,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gallery: [
                 "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
-                "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85",
             ],
         },
     ];
@@ -297,11 +265,11 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 title: "Fast Space Food",
                 eyebrow: "Visual identity & campaign",
-                cover: "public/purpose/fast-space-food/FAST SPACE FOOD.jpg",
+                cover: "public/purpose/fast-space-food/IMG_6478-2.jpg",
                 description: "A playful fast-food universe imagined beyond Earth. An intergalactic visual language brings together expressive characters, food-inspired graphics and bold applications to create a humorous and memorable identity.",
                 files: [
                     "IMG_6163-2.jpg","IMG_6193-2.jpg","IMG_6235-2.jpg","IMG_6249-2.jpg",
-                    "IMG_6460-2.jpg","IMG_6465-2.jpg","IMG_6478-2.jpg","IMG_6491-2.jpg",
+                    "IMG_6460-2.jpg","IMG_6465-2.jpg","IMG_6491-2.jpg",
                     "IMG_6506-2.jpg","amostra1.jpg","animacao.mp4","dedos-marcianos.png",
                     "espaguete.png","gorro.png","mb_c1.jpg","mb_g1.jpg","mb_m1.jpg",
                     "mb_p.jpg","pirulito.png",
@@ -309,18 +277,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 ]
             },
             {
-                title: "Authentic",
-                eyebrow: "Brand identity & applications",
-                cover: "public/purpose/authentic/AUTHENTIC1.jpg",
-                description: "A visual identity built around authenticity and a distinctive point of view. The collection explores graphic elements, color and typography across a coordinated set of brand applications.",
-                files: ["Sem Título-2.jpg","lava.png","mb_b1.jpg","mb_p1.jpg","mb_pa1.jpg",]
-            },
-            {
                 title: "Linguage",
                 eyebrow: "Visual identity & editorial applications",
-                cover: "public/purpose/linguage/hand.jpg",
+                cover: "public/purpose/linguage/Copy of DSC07409.jpg",
                 description: "An exploration of visual language through image-making, typography and applied identity. The pieces form a consistent graphic system across different formats and contexts.",
-                files: ["Copy of DSC07409.jpg","DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg",]
+                files: ["DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg",]
             },
             {
                 title: "Oldschool",
@@ -332,10 +293,17 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 title: "Writing",
                 eyebrow: "Typography & graphic experiments",
-                cover: "public/purpose/writing/cap.png",
+                cover: "public/purpose/writing/animacao.mp4",
                 description: "A typographic exploration that treats lettering as image. Graphic compositions and motion bring together expressive forms, rhythm and visual experimentation.",
-                files: ["animacao.mp4","mb_r1.jpg","mb_ro1.jpg","mb_v1.jpg","stamp.png","street writing.jpg"]
-            }
+                files: ["stamp.png","mb_r1.jpg","mb_ro1.jpg","mb_v1.jpg","cap.png",]
+            },
+            {
+                title: "Authentic",
+                eyebrow: "Brand identity & applications",
+                cover: "public/purpose/authentic/lava.png",
+                description: "A visual identity built around authenticity and a distinctive point of view. The collection explores graphic elements, color and typography across a coordinated set of brand applications.",
+                files: ["Sem Título-2.jpg","mb_b1.jpg","mb_p1.jpg","mb_pa1.jpg",]
+            },
         ];
 
         const renderMedia = (source, collectionTitle, index) => {
