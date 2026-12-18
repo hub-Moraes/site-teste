@@ -4735,3 +4735,26 @@ nav {
     line-height: 1 !important;
     vertical-align: middle;
 }
+
+/* BACK CONTROL — CHEVRON ONLY, EXTRA THIN */
+.project-detail-header .project-back-link {
+    width: auto !important;
+    min-width: 0 !important;
+    gap: 0 !important;
+    font-size: 0 !important;
+}
+
+.project-detail-header .project-back-chevron {
+    font-family: "Inter", sans-serif !important;
+    font-size: clamp(38.4px, 8vw, 120px) !important;
+    font-weight: 100 !important;
+    transform: scaleX(0.82);
+    transform-origin: center;
+    line-height: 0.8 !important;
+}
+
+@media (max-width: 700px) {
+    .project-detail-header .project-back-chevron {
+        font-size: clamp(33.6px, 10.4vw, 60.8px) !important;
+    }
+}
