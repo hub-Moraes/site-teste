@@ -342,13 +342,13 @@ document.addEventListener("DOMContentLoaded", () => {
                                         data-direction="-1"
                                         aria-label="Material anterior de ${safeTitle}"
                                         hidden
-                                    >&lt;</button>
+                                    ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 18 9 12 15 6"/></svg></button>
                                     <button
                                         class="project-carousel-arrow is-next"
                                         type="button"
                                         data-direction="1"
                                         aria-label="Próximo material de ${safeTitle}"
-                                    >&gt;</button>
+                                    ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18 15 12 9 6"/></svg></button>
                                 </div>
                             </div>
 
