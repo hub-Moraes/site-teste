@@ -4348,6 +4348,10 @@ nav {
 
 
 /* PROJECT SHOWCASE — SINGLE COVER IMAGE, ORIGINAL EDITORIAL LAYOUT */
+.project-cover-frame {
+    position: relative;
+}
+
 .project-cover-link {
     display: block;
     color: inherit;
@@ -4381,6 +4385,50 @@ nav {
 .project-cover-link:hover .project-cover-image video {
     transform: scale(1.025);
     opacity: 0.82;
+}
+
+.project-cover-sound {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 8;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.62);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+.project-cover-sound:hover {
+    background: rgba(0, 0, 0, 0.86);
+    transform: scale(1.06);
+}
+
+.project-cover-sound:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.project-cover-sound svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 600px) {
+    .project-cover-sound { top: 12px; right: 12px; width: 42px; height: 42px; }
 }
 
 .project-cover-cta {
