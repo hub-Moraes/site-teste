@@ -4233,3 +4233,12 @@ nav {
         padding-top: 8rem !important;
     }
 }
+
+/* MENU ABERTO — KEEP THE CLOSE CONTROL ABOVE THE HEADER */
+.side-menu {
+    z-index: 130 !important;
+}
+
+.side-menu-close {
+    z-index: 131 !important;
+}
