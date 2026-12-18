@@ -4153,3 +4153,12 @@ nav {
 .project-showcase-rail-title::first-letter {
     text-transform: uppercase;
 }
+
+
+/* Header background — transparent over the hero. */
+#siteHeader.site-header {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
