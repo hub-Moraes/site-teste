@@ -384,6 +384,7 @@ document.addEventListener("DOMContentLoaded", () => {
             : "";
 
         projectDetail.innerHTML = `
+            <a class="project-detail-all-projects" href="../index.html#projects"><span aria-hidden="true">←</span><span>all projects</span></a>
             ${requestedSlug === "purpose" ? purposeContent + regularGallery : `
                 <section class="project-detail-gallery" aria-label="${title} project gallery">
                     ${getProjectMedia(project).map((source, index) => renderMedia(source, title, index)).join("")}
