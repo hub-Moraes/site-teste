@@ -2901,3 +2901,74 @@ nav {
         font-size: 2.9em;
     }
 }
+
+
+/* Carousel navigation — simple < and > characters */
+.project-carousel-arrow,
+.project-carousel-arrow:hover,
+.project-carousel-arrow:focus,
+.project-carousel-arrow:active {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.68);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1;
+    text-decoration: none;
+    opacity: 0.68;
+}
+
+.project-carousel-arrow.is-previous,
+.project-carousel-arrow.is-previous:hover,
+.project-carousel-arrow.is-previous:focus,
+.project-carousel-arrow.is-previous:active {
+    left: clamp(14px, 2.5vw, 32px);
+    right: auto;
+    transform: translateY(-50%);
+}
+
+.project-carousel-arrow.is-next,
+.project-carousel-arrow.is-next:hover,
+.project-carousel-arrow.is-next:focus,
+.project-carousel-arrow.is-next:active {
+    left: auto;
+    right: clamp(14px, 2.5vw, 32px);
+    transform: translateY(-50%);
+}
+
+.project-carousel-arrow:hover,
+.project-carousel-arrow:focus {
+    color: #ffffff;
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .project-carousel-arrow,
+    .project-carousel-arrow:hover,
+    .project-carousel-arrow:focus,
+    .project-carousel-arrow:active {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
+        font-size: 26px;
+    }
+
+    .project-carousel-arrow.is-previous,
+    .project-carousel-arrow.is-previous:hover,
+    .project-carousel-arrow.is-previous:focus {
+        left: 10px;
+    }
+
+    .project-carousel-arrow.is-next,
+    .project-carousel-arrow.is-next:hover,
+    .project-carousel-arrow.is-next:focus {
+        right: 10px;
+    }
+}
