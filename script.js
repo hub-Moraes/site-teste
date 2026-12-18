@@ -213,12 +213,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const cover = project.cover || media[0];
             if (!cover) return "";
 
+            const title = escapeHTML(project.title);
             const coverIsVideo = isVideoSource(cover);
             const coverMarkup = coverIsVideo
                 ? `<video src="${escapeHTML(cover)}" autoplay muted loop playsinline preload="metadata" aria-label="${title} project cover"></video>`
                 : `<img src="${escapeHTML(cover)}" alt="${title} project cover" loading="${projectIndex < 2 ? "eager" : "lazy"}">`;
-
-            const title = escapeHTML(project.title);
             const year = escapeHTML(project.year);
             const slug = getProjectSlug(project);
 
