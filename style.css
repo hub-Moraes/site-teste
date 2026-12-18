@@ -4845,11 +4845,16 @@ body[data-project="purpose"] .purpose-collection-image {
     min-width: 0;
     background: #080808;
 }
-body[data-project="purpose"] .purpose-collection-image img {
+body[data-project="purpose"] .purpose-collection-image img,
+body[data-project="purpose"] .purpose-collection-image video {
     display: block;
     width: 100%;
     height: auto;
     object-fit: contain;
+}
+
+body[data-project="purpose"] .purpose-collection-image video {
+    background: #000;
 }
 body[data-project="purpose"] .purpose-collection-copy {
     max-width: 520px;
