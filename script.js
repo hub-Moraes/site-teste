@@ -243,9 +243,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         projectsShowcase.innerHTML = projectsData.map((project, projectIndex) => {
             const media = getProjectMedia(project);
-        const detailMedia = requestedSlug === "purpose"
-            ? media.filter((source) => source !== "public/purpose/fast-space-food/FAST SPACE FOOD.jpg")
-            : media;
             const cover = media.find((source) => !isVideoSource(source));
             if (!cover) return "";
 
@@ -297,6 +294,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const title = escapeHTML(project.title.charAt(0).toUpperCase() + project.title.slice(1).toLowerCase());
         const year = escapeHTML(project.year);
         const media = getProjectMedia(project);
+        const detailMedia = requestedSlug === "purpose"
+            ? media.filter((source) => source !== "public/purpose/fast-space-food/FAST SPACE FOOD.jpg")
+            : media;
 
         document.title = `${project.title} | Lucas Moraes`;
         projectDetail.innerHTML = `
