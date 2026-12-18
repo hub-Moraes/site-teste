@@ -3803,3 +3803,11 @@ nav {
         width: calc(100% - 46px);
     }
 }
+
+
+/* Project side title — scroll naturally with its section */
+.project-showcase-rail-title {
+    position: static !important;
+    top: auto !important;
+    max-height: none !important;
+}
