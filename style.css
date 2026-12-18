@@ -4222,3 +4222,14 @@ nav {
         padding-top: clamp(5rem, 10vh, 9rem) !important;
     }
 }
+
+/* PROJECTS SECTION — MORE BREATHING ROOM AFTER THE INTRO PORTRAIT */
+#projects.projects-section {
+    padding-top: clamp(9rem, 14vw, 13rem) !important;
+}
+
+@media (max-width: 768px) {
+    #projects.projects-section {
+        padding-top: 8rem !important;
+    }
+}
