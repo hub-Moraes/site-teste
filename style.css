@@ -2548,3 +2548,40 @@ nav {
         gap: 1.5rem;
     }
 }
+
+
+/* Narrower magazine text columns */
+.project-showcase-caption {
+    width: min(calc(100vw - 96px), 920px);
+    max-width: 920px;
+    grid-template-columns: repeat(2, minmax(0, 390px));
+    justify-content: start;
+    gap: clamp(48px, 5vw, 88px);
+}
+
+.project-showcase-text-column {
+    width: 100%;
+    max-width: 390px;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-caption {
+        width: min(calc(100vw - 96px), 720px);
+        max-width: 720px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(28px, 4vw, 40px);
+    }
+
+    .project-showcase-text-column {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-showcase-caption {
+        width: calc(100vw - 96px);
+        max-width: 560px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+    }
+}
