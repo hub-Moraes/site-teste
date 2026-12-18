@@ -3099,3 +3099,159 @@ nav {
         font-size: 2.9em;
     }
 }
+
+
+/* =========================================================
+   PROJECT TIMELINE — VERTICAL 2018–2026
+   Linha contínua sobre as imagens e marcadores ao lado
+   de cada descrição. Os anos ficam nos dados do script.js.
+========================================================= */
+
+#projectsShowcase {
+    position: relative;
+    isolation: isolate;
+}
+
+#projectsShowcase::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(clamp(64px, 5.5vw, 76px) + 44px + 430px + 29px);
+    z-index: 4;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(241, 239, 235, 0.42) 3%,
+        rgba(241, 239, 235, 0.42) 97%,
+        transparent 100%
+    );
+    content: "";
+    pointer-events: none;
+}
+
+.project-showcase-caption {
+    display: flex !important;
+    align-items: center;
+    gap: 24px;
+    width: min(100%, 560px);
+    max-width: 560px;
+    min-width: 0;
+}
+
+.project-showcase-text-column {
+    flex: 0 1 430px;
+    width: 430px;
+    max-width: 430px;
+    min-width: 0;
+}
+
+.project-showcase-timeline-marker {
+    position: relative;
+    z-index: 6;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 9px;
+    min-height: 22px;
+    color: #f1efeb;
+    white-space: nowrap;
+}
+
+.project-showcase-timeline-dot {
+    display: block;
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    background: #050505;
+    box-shadow: 0 0 0 4px rgba(5, 5, 5, 0.72);
+}
+
+.project-showcase-timeline-year {
+    padding: 3px 0;
+    color: #f1efeb;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+    #projectsShowcase::before {
+        left: calc(56px + 40px + 430px + 29px);
+    }
+
+    .project-showcase-caption {
+        width: min(100%, 560px);
+        max-width: 560px;
+        gap: 24px;
+    }
+
+    .project-showcase-text-column {
+        flex-basis: 430px;
+        width: 430px;
+        max-width: 430px;
+    }
+}
+
+@media (max-width: 600px) {
+    #projectsShowcase::before {
+        right: 41px;
+        left: auto;
+    }
+
+    .project-showcase-caption {
+        display: flex !important;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        max-width: none;
+    }
+
+    .project-showcase-text-column {
+        flex: 1 1 auto;
+        width: auto;
+        max-width: none;
+    }
+
+    .project-showcase-timeline-marker {
+        gap: 7px;
+        flex-basis: 46px;
+        width: 46px;
+    }
+
+    .project-showcase-timeline-dot {
+        width: 9px;
+        height: 9px;
+        flex-basis: 9px;
+    }
+
+    .project-showcase-timeline-year {
+        font-size: 10px;
+        letter-spacing: 0.04em;
+    }
+}
+
+@media (max-width: 380px) {
+    #projectsShowcase::before {
+        right: 41px;
+    }
+
+    .project-showcase-caption {
+        gap: 8px;
+    }
+
+    .project-showcase-timeline-marker {
+        gap: 6px;
+        flex-basis: 46px;
+        width: 46px;
+    }
+
+    .project-showcase-timeline-year {
+        font-size: 9px;
+    }
+}
