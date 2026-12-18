@@ -2972,3 +2972,39 @@ nav {
         right: 10px;
     }
 }
+
+
+/* Carousel chevron icons — thin angled strokes, no arrow shaft */
+.project-carousel-arrow,
+.project-carousel-arrow:hover,
+.project-carousel-arrow:focus,
+.project-carousel-arrow:active {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0;
+}
+
+.project-carousel-arrow svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    overflow: visible;
+}
+
+.project-carousel-arrow svg path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.project-carousel-arrow:hover {
+    color: #ffffff;
+}
+
+@media (max-width: 600px) {
+    .project-carousel-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+}
