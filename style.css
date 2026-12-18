@@ -4719,3 +4719,19 @@ nav {
         font-size: clamp(33.6px, 10.4vw, 60.8px);
     }
 }
+
+/* BACK LINK — LABEL AT HALF THE CHEVRON SIZE, SHARED VERTICAL CENTER */
+.project-detail-header .project-back-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 50% !important;
+    line-height: 1 !important;
+}
+
+.project-detail-header .project-back-chevron {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    vertical-align: middle;
+}
