@@ -217,7 +217,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function createProjectSlide(source, project, index) {
         const safeSource = escapeHTML(source);
         const safeTitle = escapeHTML(project.title);
-                const safeYear = escapeHTML(project.year);
         const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(source);
         const activeClass = index === 0 ? " is-active" : "";
         const ariaHidden = index === 0 ? "false" : "true";
@@ -254,6 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (media.length === 0) return "";
 
                 const safeTitle = escapeHTML(project.title);
+                const safeYear = escapeHTML(project.year);
 
                 return `
                     <article
