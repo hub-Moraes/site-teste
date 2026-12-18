@@ -5062,3 +5062,17 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
         transform: translateX(14px) rotate(180deg) !important;
     }
 }
+
+
+/* PROJECT SHOWCASE — ALIGN THE MOBILE TITLE WITH THE ACTUAL IMAGE EDGE */
+@media (max-width: 600px) {
+    .project-showcase-rail-title {
+        transform: translateX(98px) rotate(180deg) !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase-rail-title {
+        transform: translateX(98px) rotate(180deg) !important;
+    }
+}
