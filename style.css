@@ -4623,3 +4623,24 @@ nav {
         margin-top: 72px;
     }
 }
+
+/* PROJECT DETAIL — REDUCE EXCESSIVE TOP WHITESPACE */
+.project-detail-shell {
+    padding-top: clamp(16px, 2vw, 32px) !important;
+}
+
+.project-detail-header {
+    padding-top: 0 !important;
+    padding-bottom: clamp(36px, 4vw, 64px) !important;
+}
+
+@media (max-width: 700px) {
+    .project-detail-shell {
+        padding-top: 16px !important;
+    }
+
+    .project-detail-header {
+        padding-top: 0 !important;
+        padding-bottom: 36px !important;
+    }
+}
