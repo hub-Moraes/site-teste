@@ -4094,3 +4094,16 @@ nav {
         font-weight: 100 !important;
     }
 }
+
+
+/* Logo gallery — remove card backgrounds and square borders. */
+.logo-item,
+.logo-item:hover {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.logo-item {
+    transition: none;
+}
