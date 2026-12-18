@@ -2107,3 +2107,37 @@ nav {
         transition: none;
     }
 }
+
+
+/* Carrossel encostado na borda direita da janela */
+.project-showcase {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-right: 0;
+}
+
+.project-showcase-main,
+.project-carousel {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .project-showcase {
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase {
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase {
+        padding-right: 0;
+    }
+}
