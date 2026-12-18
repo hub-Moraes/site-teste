@@ -4243,9 +4243,25 @@ nav {
     z-index: 131 !important;
 }
 
-/* CAROUSEL ARROWS — BLACK OUTLINE FOR CONTRAST ON LIGHT IMAGES */
+/* CAROUSEL ARROWS — BLACK OUTER OUTLINE WITH WHITE INNER STROKE */
 .project-carousel-arrow svg {
     filter: none;
+}
+
+.project-carousel-arrow svg .arrow-outline {
+    fill: none;
+    stroke: #000000;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.project-carousel-arrow svg .arrow-inner {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .project-carousel-arrow svg path {
