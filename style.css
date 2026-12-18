@@ -4364,7 +4364,8 @@ nav {
     background: #111;
 }
 
-.project-cover-image img {
+.project-cover-image img,
+.project-cover-image video {
     display: block;
     width: 100%;
     height: 100%;
@@ -4372,7 +4373,12 @@ nav {
     transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1), opacity 350ms ease;
 }
 
-.project-cover-link:hover .project-cover-image img {
+.project-cover-image video {
+    background: #000;
+}
+
+.project-cover-link:hover .project-cover-image img,
+.project-cover-link:hover .project-cover-image video {
     transform: scale(1.025);
     opacity: 0.82;
 }
