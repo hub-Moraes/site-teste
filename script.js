@@ -101,9 +101,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const projectsData = [
         {
             title: "PURPOSE",
-            category: "Branding · Direção de arte",
-            description:
-                "Mais do que desenhar uma marca, o trabalho foi construir uma linguagem capaz de acompanhar ideias em movimento. Identidade, tipografia e direção de arte se articulam em um sistema visual coeso, pensado para transitar entre experiências digitais e aplicações físicas.",
+            descriptionBlocks: [
+                {
+                    heading: "UMA IDENTIDADE COM PROPÓSITO",
+                    text: "O projeto parte da construção de uma linguagem própria, capaz de traduzir ideias e posicionamento em uma presença visual reconhecível.",
+                },
+                {
+                    heading: "SISTEMA E APLICAÇÕES",
+                    text: "Tipografia e direção de arte se articulam em um sistema coeso, pensado para manter consistência em diferentes contextos, do ambiente digital às aplicações físicas.",
+                },
+            ],
             cover: "public/purpose/writing/animacao.mp4",
             gallery: [
                 "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=85",
@@ -114,9 +121,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "MISSION X",
-            category: "Design editorial",
-            description:
-                "Um projeto editorial nasce do encontro entre conteúdo, ritmo e composição. A direção gráfica organiza a informação em uma estrutura modular, explorando tipografia, proporção e espaços de respiro para criar uma leitura fluida, com personalidade da primeira à última página.",
+            descriptionBlocks: [
+                {
+                    heading: "RITMO EDITORIAL",
+                    text: "Conteúdo, composição e narrativa orientam a construção de uma experiência de leitura que valoriza tanto a informação quanto a expressão visual.",
+                },
+                {
+                    heading: "HIERARQUIA E RESPIRO",
+                    text: "A direção gráfica organiza cada página por meio de tipografia, proporção e espaços de respiro, criando continuidade e personalidade ao longo da publicação.",
+                },
+            ],
             cover: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
@@ -127,9 +141,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "ORLAE",
-            category: "Design digital · Interface",
-            description:
-                "Uma interface precisa orientar sem interromper. Neste projeto, a linguagem visual e a organização dos componentes trabalham juntas para transformar dados e interações em uma experiência clara, consistente e intuitiva — com atenção especial à hierarquia, à navegação e ao uso em ambiente digital.",
+            descriptionBlocks: [
+                {
+                    heading: "CLAREZA NA EXPERIÊNCIA",
+                    text: "O projeto busca tornar a interação mais simples e intuitiva, organizando informações de maneira clara e criando uma jornada digital fácil de acompanhar.",
+                },
+                {
+                    heading: "SISTEMA DE INTERFACE",
+                    text: "Linguagem visual, hierarquia e componentes trabalham em conjunto para dar unidade à interface e manter uma experiência consistente durante a navegação.",
+                },
+            ],
             cover: "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
@@ -139,9 +160,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "LED FORUM",
-            category: "Comunicação visual · Evento",
-            description:
-                "Para o LEDForum, a comunicação visual se desdobra em uma linguagem gráfica que acompanha o evento em seus diferentes pontos de contato. A proposta combina clareza de informação e presença visual para apresentar conteúdos, destacar temas e construir uma experiência coerente antes e durante o encontro.",
+            descriptionBlocks: [
+                {
+                    heading: "UMA LINGUAGEM PARA O EVENTO",
+                    text: "A comunicação visual foi pensada para acompanhar o LEDForum em seus diferentes pontos de contato, conectando informação, conteúdo e identidade em uma mesma narrativa.",
+                },
+                {
+                    heading: "PRESENÇA E CONTINUIDADE",
+                    text: "A direção gráfica equilibra clareza e impacto visual para destacar temas e organizar a comunicação antes e durante o encontro.",
+                },
+            ],
             cover: "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=85",
@@ -152,9 +180,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "SOCIAL MEDIA",
-            category: "Social media · Direção criativa",
-            description:
-                "Uma presença digital consistente depende de mais do que publicações isoladas. O projeto organiza direção de arte, composição e narrativa em um conjunto de peças que mantém unidade visual enquanto adapta a mensagem aos formatos e ritmos das redes sociais.",
+            descriptionBlocks: [
+                {
+                    heading: "NARRATIVA VISUAL",
+                    text: "Cada peça faz parte de uma comunicação maior. A direção de arte organiza imagens, mensagens e composições para criar uma presença reconhecível nas redes sociais.",
+                },
+                {
+                    heading: "UNIDADE ENTRE FORMATOS",
+                    text: "O sistema visual preserva consistência sem tornar as publicações repetitivas, adaptando a linguagem a diferentes formatos, temas e ritmos de comunicação.",
+                },
+            ],
             cover: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1200&q=85",
@@ -164,9 +199,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "SFS FINS",
-            category: "Identidade visual · Aplicações",
-            description:
-                "A identidade de uma marca também se constrói nos detalhes que chegam ao público. Aqui, o sistema visual se traduz em aplicações e materiais de comunicação, equilibrando consistência, legibilidade e reconhecimento em diferentes suportes.",
+            descriptionBlocks: [
+                {
+                    heading: "IDENTIDADE EM CADA DETALHE",
+                    text: "A identidade visual ganha força quando se mantém reconhecível em todos os pontos de contato. O projeto explora essa continuidade por meio de aplicações e materiais de comunicação.",
+                },
+                {
+                    heading: "CONSISTÊNCIA E LEGIBILIDADE",
+                    text: "O sistema busca equilibrar clareza, reconhecimento e coerência visual, permitindo que a marca se apresente de forma consistente em diferentes suportes.",
+                },
+            ],
             cover: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=85",
@@ -176,9 +218,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             title: "SHOES STREETWEAR",
-            category: "Direção de arte · Produto",
-            description:
-                "Uma apresentação de produto pode carregar a atitude de toda uma cultura. O projeto explora a estética streetwear para aproximar o universo dos sneakers de uma linguagem visual direta, expressiva e conectada ao comportamento urbano.",
+            descriptionBlocks: [
+                {
+                    heading: "CULTURA E EXPRESSÃO",
+                    text: "A apresentação do produto parte do universo streetwear, aproximando o design dos sneakers de uma linguagem visual expressiva e conectada à cultura urbana.",
+                },
+                {
+                    heading: "DIREÇÃO DE ARTE",
+                    text: "Composição e atmosfera trabalham para valorizar o produto e traduzir a atitude da coleção em uma apresentação visual direta, contemporânea e marcante.",
+                },
+            ],
             cover: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1400&q=85",
             gallery: [
                 "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
@@ -259,8 +308,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (media.length === 0) return "";
 
                 const safeTitle = escapeHTML(project.title);
-                const safeCategory = escapeHTML(project.category);
-                const safeDescription = escapeHTML(project.description);
 
                 return `
                     <article
@@ -299,14 +346,14 @@ document.addEventListener("DOMContentLoaded", () => {
                             </div>
 
                             <div class="project-showcase-caption">
-                                <div class="project-showcase-copy">
-                                    <span class="project-showcase-category">
-                                        ${safeCategory}
-                                    </span>
-                                    <p class="project-showcase-description">
-                                        ${safeDescription}
-                                    </p>
-                                </div>
+                                ${(project.descriptionBlocks || [])
+                                    .map((block) => `
+                                        <section class="project-showcase-text-column">
+                                            <h3 class="project-showcase-column-title">${escapeHTML(block.heading)}</h3>
+                                            <p class="project-showcase-column-copy">${escapeHTML(block.text)}</p>
+                                        </section>
+                                    `)
+                                    .join("")}
                             </div>
                         </div>
                     </article>
