@@ -3255,3 +3255,114 @@ nav {
         font-size: 9px;
     }
 }
+
+
+/* =========================================================
+   PROJECT SHOWCASE — CLEAN SINGLE-COLUMN VERSION
+   Remove a linha da timeline e os títulos laterais dos projetos.
+   Mantém um único parágrafo/coluna e os marcadores de ano.
+========================================================= */
+
+#projectsShowcase::before {
+    display: none !important;
+    content: none !important;
+}
+
+.project-showcase {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.project-showcase-rail {
+    display: none !important;
+}
+
+.project-showcase-caption {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    width: min(100%, 560px);
+    max-width: 560px;
+    gap: 24px;
+}
+
+.project-showcase-text-column {
+    display: block;
+    flex: 0 1 430px;
+    width: min(430px, 100%);
+    max-width: 430px;
+    min-width: 0;
+}
+
+.project-showcase-column-title {
+    display: none !important;
+}
+
+.project-showcase-column-copy {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+}
+
+.project-showcase-timeline-marker {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .project-showcase {
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding-left: 56px;
+    }
+
+    .project-showcase-caption {
+        width: min(100%, 560px);
+        max-width: 560px;
+        gap: 20px;
+    }
+
+    .project-showcase-text-column {
+        flex-basis: 430px;
+        width: min(430px, 100%);
+        max-width: 430px;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase {
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding-left: 48px;
+    }
+
+    .project-showcase-caption {
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        max-width: none;
+    }
+
+    .project-showcase-text-column {
+        flex: 1 1 auto;
+        width: auto;
+        max-width: none;
+    }
+
+    .project-showcase-timeline-marker {
+        gap: 7px;
+        flex-basis: 46px;
+        width: 46px;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase {
+        padding-left: 42px;
+    }
+
+    .project-showcase-caption {
+        gap: 8px;
+    }
+}
