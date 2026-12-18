@@ -231,13 +231,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const media = isVideo
             ? `<video
                     src="${safeSource}"
-                    muted
                     loop
                     playsinline
                     preload="metadata"
                     aria-label="Vídeo do projeto ${safeTitle}"
                 ></video>
-                <button class="project-video-sound" type="button" aria-label="Ativar som do vídeo" aria-pressed="false" title="Ativar som">
+                <button class="project-video-sound" type="button" aria-label="Desativar som do vídeo" aria-pressed="true" title="Desativar som">
                     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
                         <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
@@ -337,6 +336,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 carousel.querySelectorAll(".project-video-sound").forEach((button) => {
                     const video = button.closest(".project-carousel-slide")?.querySelector("video");
                     if (!video) return;
+
+                    // O som começa habilitado; o usuário pode silenciá-lo pelo botão.
+                    video.muted = false;
 
                     button.addEventListener("click", () => {
                         video.muted = !video.muted;
