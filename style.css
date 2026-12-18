@@ -5094,3 +5094,37 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
         transform: translateX(-84px) rotate(180deg) !important;
     }
 }
+
+
+/* PROJECT SHOWCASE — RESTORE TITLE/COVER EDGE ALIGNMENT */
+.project-cover-frame {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.project-showcase-caption {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.project-showcase-rail {
+    padding-right: 0 !important;
+}
+
+.project-showcase-rail-title {
+    transform: rotate(180deg) !important;
+}
+
+@media (max-width: 600px) {
+    .project-cover-frame,
+    .project-showcase-caption {
+        width: 100% !important;
+    }
+
+    .project-showcase-rail-title {
+        transform: rotate(180deg) !important;
+    }
+}
