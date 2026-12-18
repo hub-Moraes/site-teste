@@ -2655,3 +2655,125 @@ nav {
         max-width: 560px;
     }
 }
+
+
+/* Setas lineares: traço fino, centralizadas e independentes */
+.project-carousel-controls {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: block;
+    pointer-events: none;
+}
+
+.project-carousel-arrow,
+.project-carousel-arrow:hover,
+.project-carousel-arrow:focus,
+.project-carousel-arrow:active {
+    position: absolute;
+    top: 50%;
+    right: clamp(14px, 2.5vw, 32px);
+    left: auto;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 36px;
+    min-width: 48px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    opacity: 0.58;
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: opacity 180ms ease;
+}
+
+.project-carousel-arrow[hidden] {
+    display: none !important;
+}
+
+.project-carousel-arrow span {
+    position: relative;
+    display: block;
+    width: 34px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.82);
+    transition: background 180ms ease;
+}
+
+.project-carousel-arrow span::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.82);
+    border-right: 1px solid rgba(255, 255, 255, 0.82);
+    content: "";
+    transform: translateY(-50%) rotate(45deg);
+    transition: border-color 180ms ease;
+}
+
+.project-carousel-arrow.is-previous {
+    right: auto;
+    left: clamp(14px, 2.5vw, 32px);
+    transform: translateY(-50%) scaleX(-1);
+}
+
+.project-carousel-arrow:hover,
+.project-carousel-arrow:focus,
+.project-carousel-arrow:active {
+    opacity: 1;
+}
+
+.project-carousel-arrow:hover span,
+.project-carousel-arrow:focus span {
+    background: #ffffff;
+}
+
+.project-carousel-arrow:hover span::after,
+.project-carousel-arrow:focus span::after {
+    border-color: #ffffff;
+}
+
+.project-carousel-arrow:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.75);
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .project-carousel-arrow,
+    .project-carousel-arrow:hover,
+    .project-carousel-arrow:focus,
+    .project-carousel-arrow:active {
+        width: 42px;
+        height: 34px;
+        min-width: 42px;
+        min-height: 34px;
+    }
+
+    .project-carousel-arrow span {
+        width: 29px;
+    }
+
+    .project-carousel-arrow span::after {
+        width: 7px;
+        height: 7px;
+    }
+
+    .project-carousel-arrow.is-previous {
+        left: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-carousel-arrow,
+    .project-carousel-arrow span,
+    .project-carousel-arrow span::after {
+        transition: none;
+    }
+}
