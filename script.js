@@ -292,78 +292,137 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const title = escapeHTML(project.title.charAt(0).toUpperCase() + project.title.slice(1).toLowerCase());
-        const year = escapeHTML(project.year);
-        const media = getProjectMedia(project);
-        const detailMedia = requestedSlug === "purpose"
-            ? media.filter((source) => source !== "public/purpose/fast-space-food/FAST SPACE FOOD.jpg")
-            : media;
-
         document.title = `${project.title} | Lucas Moraes`;
+
+        const purposeCollections = [
+            {
+                title: "Fast Space Food",
+                eyebrow: "Visual identity & campaign",
+                cover: "public/purpose/fast-space-food/FAST SPACE FOOD.jpg",
+                description: "A playful fast-food universe imagined beyond Earth. An intergalactic visual language brings together expressive characters, food-inspired graphics and bold applications to create a humorous and memorable identity.",
+                files: [
+                    "IMG_6163-2.jpg","IMG_6193-2.jpg","IMG_6235-2.jpg","IMG_6249-2.jpg",
+                    "IMG_6460-2.jpg","IMG_6465-2.jpg","IMG_6478-2.jpg","IMG_6491-2.jpg",
+                    "IMG_6506-2.jpg","amostra1.jpg","animacao.mp4","dedos-marcianos.png",
+                    "espaguete.png","gorro.png","mb_c1.jpg","mb_g1.jpg","mb_m1.jpg",
+                    "mb_p.jpg","pc_c.jpg","pc_g.jpg","pc_m.jpg","pc_p.jpg","pirulito.png",
+                    "sopa-astronauta.png"
+                ]
+            },
+            {
+                title: "Authentic",
+                eyebrow: "Brand identity & applications",
+                cover: "public/purpose/authentic/AUTHENTIC1.jpg",
+                description: "A visual identity built around authenticity and a distinctive point of view. The collection explores graphic elements, color and typography across a coordinated set of brand applications.",
+                files: ["Sem Título-2.jpg","lava.png","mb_b1.jpg","mb_p1.jpg","mb_pa1.jpg","pc_b.jpg","pc_p.jpg","pc_pa.jpg","pc_sem.jpg"]
+            },
+            {
+                title: "Linguage",
+                eyebrow: "Visual identity & editorial applications",
+                cover: "public/purpose/linguage/hand.jpg",
+                description: "An exploration of visual language through image-making, typography and applied identity. The pieces form a consistent graphic system across different formats and contexts.",
+                files: ["Copy of DSC07409.jpg","DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg","pc_b.jpg","pc_v.jpg"]
+            },
+            {
+                title: "Oldschool",
+                eyebrow: "Photography & art direction",
+                cover: "public/purpose/oldschool/IMG_1954.JPG",
+                description: "A photographic collection with an intentionally nostalgic atmosphere. The images focus on texture, character and spontaneous moments, brought together through a consistent art direction.",
+                files: ["IMG_1955.JPG","IMG_9259.jpg","IMG_9264.jpg","IMG_9266.jpg","IMG_9267.jpg","IMG_9272.jpg","IMG_9325.jpg","IMG_9336.jpg","IMG_9338.jpg","IMG_9363.jpg","IMG_9374.jpg","IMG_9379.jpg","IMG_9462.jpg","IMG_9466.jpg"]
+            },
+            {
+                title: "Skate",
+                eyebrow: "Motion & visual culture",
+                cover: "public/purpose/foto1.jpg",
+                description: "A visual study inspired by skate culture, movement and street energy. The collection translates this attitude into a short moving-image piece.",
+                files: ["video.mp4"]
+            },
+            {
+                title: "Writing",
+                eyebrow: "Typography & graphic experiments",
+                cover: "public/purpose/writing/cap.png",
+                description: "A typographic exploration that treats lettering as image. Graphic compositions and motion bring together expressive forms, rhythm and visual experimentation.",
+                files: ["animacao.mp4","mb_r1.jpg","mb_ro1.jpg","mb_v1.jpg","pc_r.jpg","pc_ro.jpg","pc_v.jpg","stamp.png","street writing.jpg"]
+            }
+        ];
+
+        const renderMedia = (source, collectionTitle, index) => {
+            const safeSource = escapeHTML(source.startsWith("public/") ? "../" + source : source);
+            if (isVideoSource(source)) {
+                return `
+                    <figure class="project-detail-media project-detail-video project-detail-video-autoplay">
+                        <video src="${safeSource}" autoplay muted loop playsinline preload="metadata" aria-label="${escapeHTML(collectionTitle)} video ${index + 1}"></video>
+                        <button class="project-detail-sound-toggle" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>
+                        </button>
+                    </figure>
+                `;
+            }
+            return `
+                <figure class="project-detail-media">
+                    <img src="${safeSource}" alt="${escapeHTML(collectionTitle)} — image ${index + 1}" loading="lazy">
+                </figure>
+            `;
+        };
+
+        const purposeContent = purposeCollections.map((collection, collectionIndex) => {
+            const cover = "../" + collection.cover;
+            const gallery = collection.files.map((file) =>
+                renderMedia("public/purpose/" + collection.title.toLowerCase().replace(/ /g, "-") + "/" + file, collection.title, collectionIndex)
+            ).join("");
+            return `
+                <section class="purpose-collection-section" aria-label="${escapeHTML(collection.title)} collection">
+                    <div class="purpose-collection-intro">
+                        <div class="purpose-collection-image">
+                            <img src="${cover}" alt="${escapeHTML(collection.title)} collection cover" loading="${collectionIndex === 0 ? "eager" : "lazy"}">
+                        </div>
+                        <div class="purpose-collection-copy">
+                            <p class="purpose-collection-eyebrow">${escapeHTML(collection.eyebrow)}</p>
+                            <h2>${escapeHTML(collection.title)}</h2>
+                            <p>${escapeHTML(collection.description)}</p>
+                        </div>
+                    </div>
+                    <div class="project-detail-gallery purpose-collection-gallery" aria-label="${escapeHTML(collection.title)} images and videos">
+                        ${gallery}
+                    </div>
+                </section>
+            `;
+        }).join("");
+
+        const regularMedia = getProjectMedia(project).filter((source) => !source.includes("/fast-space-food/") && !source.includes("/authentic/") && !source.includes("/linguage/") && !source.includes("/oldschool/") && !source.includes("/skate/") && !source.includes("/writing/") && source !== "public/purpose/capa.jpg");
+        const regularGallery = regularMedia.length
+            ? `<section class="project-detail-gallery purpose-collection-gallery" aria-label="Additional Purpose project material">${regularMedia.map((source, index) => renderMedia(source, title, index)).join("")}</section>`
+            : "";
+
         projectDetail.innerHTML = `
             <header class="project-detail-header">
                 <a class="project-back-link" href="../index.html#projects"><span class="project-back-chevron" aria-label="Back to all projects">‹</span></a>
                 <h1 class="project-detail-page-title">${title}</h1>
             </header>
-            ${requestedSlug === "purpose" ? `
-                <section class="purpose-collection-intro" aria-label="Fast Space Food collection">
-                    <div class="purpose-collection-image">
-                        <img src="../public/purpose/fast-space-food/FAST SPACE FOOD.jpg" alt="Fast Space Food collection artwork" loading="eager">
-                    </div>
-                    <div class="purpose-collection-copy">
-                        <p class="purpose-collection-eyebrow">Visual identity & campaign</p>
-                        <h2>Fast Space Food</h2>
-                        <p>A playful fast-food universe imagined beyond Earth. The collection brings together an intergalactic visual language, expressive characters and food-inspired graphics, creating a bold and humorous identity across its applications.</p>
-                    </div>
+            ${requestedSlug === "purpose" ? purposeContent + regularGallery : `
+                <section class="project-detail-gallery" aria-label="${title} project gallery">
+                    ${getProjectMedia(project).map((source, index) => renderMedia(source, title, index)).join("")}
                 </section>
-            ` : ""}
-            <section class="project-detail-gallery" aria-label="${title} project gallery">
-                ${detailMedia.map((source, index) => {
-                    const safeSource = escapeHTML(source.startsWith("public/") ? "../" + source : source);
-                    if (isVideoSource(source)) {
-                        if (requestedSlug === "purpose") {
-                            return `
-                                <figure class="project-detail-media project-detail-video project-detail-video-autoplay">
-                                    <video src="${safeSource}" autoplay muted loop playsinline preload="metadata" aria-label="${title} project video ${index + 1}"></video>
-                                    <button class="project-detail-sound-toggle" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>
-                                    </button>
-                                </figure>
-                            `;
-                        }
-                        return `
-                            <figure class="project-detail-media project-detail-video">
-                                <video src="${safeSource}" controls playsinline preload="metadata" aria-label="${title} project video ${index + 1}"></video>
-                            </figure>
-                        `;
-                    }
-                    return `
-                        <figure class="project-detail-media">
-                            <img src="${safeSource}" alt="${title} — project image ${index + 1}" loading="lazy">
-                        </figure>
-                    `;
-                }).join("")}
-            </section>
+            `}
             <footer class="project-detail-footer">
                 <a href="../index.html#projects">← Back to selected projects</a>
                 <a href="../index.html#contact">Get in touch ↗</a>
             </footer>
         `;
 
-        if (requestedSlug === "purpose") {
-            projectDetail.querySelectorAll(".project-detail-sound-toggle").forEach((button) => {
-                button.addEventListener("click", () => {
-                    const video = button.closest(".project-detail-video-autoplay")?.querySelector("video");
-                    if (!video) return;
-                    video.muted = !video.muted;
-                    button.setAttribute("aria-pressed", String(!video.muted));
-                    button.setAttribute("aria-label", video.muted ? "Activate sound" : "Mute sound");
-                    button.setAttribute("title", video.muted ? "Activate sound" : "Mute sound");
-                    button.innerHTML = video.muted
-                        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>'
-                        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
-                });
+        projectDetail.querySelectorAll(".project-detail-sound-toggle").forEach((button) => {
+            button.addEventListener("click", () => {
+                const video = button.closest(".project-detail-video-autoplay")?.querySelector("video");
+                if (!video) return;
+                video.muted = !video.muted;
+                button.setAttribute("aria-pressed", String(!video.muted));
+                button.setAttribute("aria-label", video.muted ? "Activate sound" : "Mute sound");
+                button.setAttribute("title", video.muted ? "Activate sound" : "Mute sound");
+                button.innerHTML = video.muted
+                    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5-6"></path></svg>'
+                    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
             });
-        }
+        });
     }
 
     renderProjectShowcase();
