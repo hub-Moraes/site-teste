@@ -119,14 +119,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 "public/purpose/fast-space-food/IMG_6465-2.jpg",
                 /* writing */
                 "public/purpose/writing/animacao.mp4",
-                "public/purpose/writing/pc_r.jpg",
-                "public/purpose/writing/pc_ro.jpg",
-                "public/purpose/writing/pc_v.jpg",
-                /* writing */
-                "public/purpose/writing/animacao.mp4",
-                "public/purpose/writing/pc_r.jpg",
-                "public/purpose/writing/pc_ro.jpg",
-                "public/purpose/writing/pc_v.jpg",
+                /* linguage */
+                "public/purpose/linguage/Copy of DSC07409.jpg",
+                "public/purpose/linguage/DSC07640.jpg",
+                "public/purpose/linguage/DSC07763.jpg",
+                "public/purpose/linguage/DSC08232.jpg",
+            
                 
             ],
         },
