@@ -210,8 +210,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         projectsShowcase.innerHTML = projectsData.map((project, projectIndex) => {
             const media = getProjectMedia(project);
-            const cover = media.find((source) => !isVideoSource(source));
+            const cover = project.cover || media[0];
             if (!cover) return "";
+
+            const coverIsVideo = isVideoSource(cover);
+            const coverMarkup = coverIsVideo
+                ? `<video src="${escapeHTML(cover)}" autoplay muted loop playsinline preload="metadata" aria-label="${title} project cover"></video>`
+                : `<img src="${escapeHTML(cover)}" alt="${title} project cover" loading="${projectIndex < 2 ? "eager" : "lazy"}">`;
 
             const title = escapeHTML(project.title);
             const year = escapeHTML(project.year);
@@ -225,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="project-showcase-main">
                         <a class="project-cover-link" href="projects/${slug}.html" aria-label="View ${title} project">
                             <div class="project-cover-image">
-                                <img src="${escapeHTML(cover)}" alt="${title} project cover" loading="${projectIndex < 2 ? "eager" : "lazy"}">
+                                ${coverMarkup}
                                 <span class="project-cover-cta">View project <span>↗</span></span>
                             </div>
                         </a>
