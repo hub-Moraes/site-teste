@@ -289,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.title = `${project.title} | Lucas Moraes`;
         projectDetail.innerHTML = `
             <header class="project-detail-header">
-                <a class="project-back-link" href="../index.html#projects">‹ All projects</a>
+                <a class="project-back-link" href="../index.html#projects"><span class="project-back-chevron" aria-hidden="true">‹</span> All projects</a>
                 <h1 class="project-detail-page-title">${title}</h1>
             </header>
             <section class="project-detail-gallery" aria-label="${title} project gallery">
