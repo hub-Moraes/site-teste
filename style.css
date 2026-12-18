@@ -5000,3 +5000,37 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
         width: 96%;
     }
 }
+
+
+/* PROJECT SHOWCASE — RIGHT-ALIGNED IMAGE WITH MATCHING TITLE AND CAPTION */
+.project-cover-frame {
+    width: 94%;
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.project-showcase-rail {
+    align-items: flex-start;
+}
+
+.project-showcase-rail-title {
+    top: 0;
+}
+
+.project-showcase-caption {
+    width: 94% !important;
+    max-width: none !important;
+    margin-left: auto;
+    margin-right: 0;
+    justify-content: start;
+}
+
+@media (max-width: 600px) {
+    .project-cover-frame {
+        width: 96%;
+    }
+
+    .project-showcase-caption {
+        width: 96% !important;
+    }
+}
