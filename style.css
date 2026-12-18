@@ -4194,3 +4194,24 @@ nav {
         height: 100svh;
     }
 }
+
+/* PROJECT SHOWCASE — MORE VERTICAL SPACE BETWEEN PROJECTS */
+.project-showcase {
+    margin-bottom: clamp(6rem, 10vw, 10rem) !important;
+}
+
+.project-showcase:last-child {
+    margin-bottom: 0 !important;
+}
+
+@media (max-width: 900px) {
+    .project-showcase {
+        margin-bottom: 6rem !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase {
+        margin-bottom: 4.5rem !important;
+    }
+}
