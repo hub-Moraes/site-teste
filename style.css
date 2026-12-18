@@ -4032,3 +4032,10 @@ nav.fixed {
         font-size: 13px !important;
     }
 }
+
+
+/* Remove italic styling from project titles and years. */
+.project-showcase-rail-title,
+.project-showcase-caption > .project-showcase-timeline-year {
+    font-style: normal !important;
+}
