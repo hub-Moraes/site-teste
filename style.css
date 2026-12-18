@@ -2201,3 +2201,35 @@ nav {
         padding-right: 4px;
     }
 }
+
+
+/* Project media — taller presentation frames */
+.project-showcase .project-carousel {
+    height: clamp(480px, 78svh, 900px);
+    min-height: 480px;
+    max-height: 900px;
+}
+
+@media (max-width: 900px) {
+    .project-showcase .project-carousel {
+        height: clamp(420px, 72svh, 760px);
+        min-height: 420px;
+        max-height: 760px;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase .project-carousel {
+        height: clamp(360px, 66svh, 620px);
+        min-height: 360px;
+        max-height: 620px;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase .project-carousel {
+        height: clamp(320px, 62svh, 540px);
+        min-height: 320px;
+        max-height: 540px;
+    }
+}
