@@ -293,7 +293,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 <span class="project-detail-index">${year}</span>
             </header>
             <section class="project-detail-intro">
-                <p class="project-detail-eyebrow">SELECTED PROJECT / ${year}</p>
                 <h1>${title}</h1>
                 <p class="project-detail-description">${escapeHTML(project.description)}</p>
             </section>
