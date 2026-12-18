@@ -4248,3 +4248,34 @@ nav {
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.48))
         drop-shadow(0 0 5px rgba(0, 0, 0, 0.22));
 }
+
+/* PROJECT CAROUSELS — INCREASE PRESENTATION HEIGHT RESPONSIVELY */
+.project-showcase .project-carousel {
+    height: clamp(800px, 105svh, 1450px) !important;
+    min-height: 800px !important;
+    max-height: 1450px !important;
+}
+
+@media (max-width: 900px) {
+    .project-showcase .project-carousel {
+        height: clamp(660px, 96svh, 1100px) !important;
+        min-height: 660px !important;
+        max-height: 1100px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase .project-carousel {
+        height: clamp(560px, 88svh, 900px) !important;
+        min-height: 560px !important;
+        max-height: 900px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase .project-carousel {
+        height: clamp(500px, 84svh, 780px) !important;
+        min-height: 500px !important;
+        max-height: 780px !important;
+    }
+}
