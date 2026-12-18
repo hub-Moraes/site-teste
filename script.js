@@ -111,20 +111,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 "public/purpose/fast-space-food/animacao.mp4",
                 "public/purpose/fast-space-food/amostra1.jpg",
                 "public/purpose/skate/video.mp4",
+                "public/purpose/fast-space-food/pc_g.jpg",
                 "public/purpose/fast-space-food/IMG_6478-2.jpg",
+                "public/purpose/fast-space-food/pc_p.jpg",
                 "public/purpose/fast-space-food/IMG_6193-2.jpg",
+                "public/purpose/fast-space-food/pc_c.jpg",
                 "public/purpose/fast-space-food/IMG_6235-2.jpg",
+                "public/purpose/fast-space-food/pc_m.jpg",
                 "public/purpose/fast-space-food/IMG_6506-2.jpg",
-                "public/purpose/fast-space-food/IMG_6491-2.jpg",
-                "public/purpose/fast-space-food/IMG_6465-2.jpg",
                 /* writing */
                 "public/purpose/writing/animacao.mp4",
-                /* linguage */
-                "public/purpose/linguage/Copy of DSC07409.jpg",
-                "public/purpose/linguage/DSC07640.jpg",
-                "public/purpose/linguage/DSC07763.jpg",
-                "public/purpose/linguage/DSC08232.jpg",
-            
+                "public/purpose/writing/amostra1.jpg",
                 
             ],
         },
@@ -199,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     /* =========================================
-       PROJECT CARDS AND PROJECT DETAIL PAGE
+       PROJECT SHOWCASE AND INDIVIDUAL PROJECT PAGES
     ========================================= */
 
     const projectsShowcase = document.getElementById("projectsShowcase");
@@ -232,7 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return /\.(mp4|webm|ogg)(\?.*)?$/i.test(source);
     }
 
-    function renderProjectCards() {
+    function renderProjectShowcase() {
         if (!projectsShowcase) return;
 
         projectsShowcase.innerHTML = projectsData.map((project, projectIndex) => {
@@ -242,35 +239,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const title = escapeHTML(project.title);
             const year = escapeHTML(project.year);
-            const slug = encodeURIComponent(getProjectSlug(project));
+            const slug = getProjectSlug(project);
 
             return `
-                <article class="project-card reveal">
-                    <a class="project-card-link" href="project.html?project=${slug}" aria-label="View ${title} project">
-                        <div class="project-card-image-wrap">
-                            <img src="${escapeHTML(cover)}" alt="${title} project cover" loading="${projectIndex < 2 ? "eager" : "lazy"}">
-                            <span class="project-card-open" aria-hidden="true">View project <span>↗</span></span>
+                <article class="project-showcase" id="project-${projectIndex + 1}" aria-label="${title} — project ${projectIndex + 1}">
+                    <aside class="project-showcase-rail" aria-label="Project">
+                        <h2 class="project-showcase-rail-title">${title}</h2>
+                    </aside>
+                    <div class="project-showcase-main">
+                        <a class="project-cover-link" href="projects/${slug}.html" aria-label="View ${title} project">
+                            <div class="project-cover-image">
+                                <img src="${escapeHTML(cover)}" alt="${title} project cover" loading="${projectIndex < 2 ? "eager" : "lazy"}">
+                                <span class="project-cover-cta">View project <span>↗</span></span>
+                            </div>
+                        </a>
+                        <div class="project-showcase-caption">
+                            <div class="project-showcase-text-column">
+                                <p class="project-showcase-column-copy">${escapeHTML(project.description)}</p>
+                            </div>
+                            <span class="project-showcase-timeline-year" aria-label="Year ${year}">${year}</span>
                         </div>
-                        <div class="project-card-meta">
-                            <h2>${title}</h2>
-                            <span>${year}</span>
-                        </div>
-                    </a>
+                    </div>
                 </article>
             `;
         }).join("");
-
-        projectsShowcase.querySelectorAll(".reveal").forEach((element) => {
-            if (element.getBoundingClientRect().top < window.innerHeight) {
-                element.classList.add("active");
-            }
-        });
     }
 
     function renderProjectDetail() {
         if (!projectDetail) return;
 
-        const requestedSlug = new URLSearchParams(window.location.search).get("project");
+        const requestedSlug = document.body.dataset.project;
         const project = projectsData.find((item) => getProjectSlug(item) === requestedSlug);
 
         if (!project) {
@@ -278,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <section class="project-not-found">
                     <p>PROJECT NOT FOUND</p>
                     <h1>This project is unavailable.</h1>
-                    <a href="index.html#projects">Back to all projects ↗</a>
+                    <a href="../index.html#projects">Back to all projects ↗</a>
                 </section>
             `;
             return;
@@ -291,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.title = `${project.title} | Lucas Moraes`;
         projectDetail.innerHTML = `
             <header class="project-detail-header">
-                <a class="project-back-link" href="index.html#projects">← All projects</a>
+                <a class="project-back-link" href="../index.html#projects">← All projects</a>
                 <span class="project-detail-index">${year}</span>
             </header>
             <section class="project-detail-intro">
@@ -301,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </section>
             <section class="project-detail-gallery" aria-label="${title} project gallery">
                 ${media.map((source, index) => {
-                    const safeSource = escapeHTML(source);
+                    const safeSource = escapeHTML(source.startsWith("public/") ? "../" + source : source);
                     if (isVideoSource(source)) {
                         return `
                             <figure class="project-detail-media project-detail-video">
@@ -317,12 +315,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 }).join("")}
             </section>
             <footer class="project-detail-footer">
-                <a href="index.html#projects">← Back to selected projects</a>
-                <a href="index.html#contact">Get in touch ↗</a>
+                <a href="../index.html#projects">← Back to selected projects</a>
+                <a href="../index.html#contact">Get in touch ↗</a>
             </footer>
         `;
     }
 
-    renderProjectCards();
+    renderProjectShowcase();
     renderProjectDetail();
 });
