@@ -4063,3 +4063,34 @@ nav {
         padding-top: clamp(1.5rem, 2vh, 2rem) !important;
     }
 }
+
+
+/* Project titles — larger size with true Inter Thin weight. */
+.project-showcase-rail-title {
+    font-family: "Inter", sans-serif !important;
+    font-size: clamp(24px, 1.8vw, 32px) !important;
+    font-weight: 100 !important;
+    font-style: normal !important;
+    letter-spacing: -0.025em;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-rail-title {
+        font-size: 22px !important;
+        font-weight: 100 !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase-rail-title {
+        font-size: 18px !important;
+        font-weight: 100 !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase-rail-title {
+        font-size: 16px !important;
+        font-weight: 100 !important;
+    }
+}
