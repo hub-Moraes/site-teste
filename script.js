@@ -350,8 +350,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const purposeContent = purposeCollections.map((collection, collectionIndex) => {
             const coverSource = collection.cover.startsWith("public/") ? "../" + collection.cover : collection.cover;
-            const coverMarkup = isVideoSource(collection.cover)
-                ? `<video src="${escapeHTML(coverSource)}" autoplay muted loop playsinline preload="metadata" aria-label="${escapeHTML(collection.title)} collection cover"></video>`
+            const coverIsVideo = isVideoSource(collection.cover);
+            const coverMarkup = coverIsVideo
+                ? `<video src="${escapeHTML(coverSource)}" autoplay muted loop playsinline preload="metadata" aria-label="${escapeHTML(collection.title)} collection cover"></video><button class="project-detail-sound-toggle" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5-6"></path></svg></button>`
                 : `<img src="${escapeHTML(coverSource)}" alt="${escapeHTML(collection.title)} collection cover" loading="${collectionIndex === 0 ? "eager" : "lazy"}">`;
             const gallery = collection.files.map((file) =>
                 renderMedia("public/purpose/" + collection.title.toLowerCase().replace(/ /g, "-") + "/" + file, collection.title, collectionIndex)
@@ -359,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return `
                 <section class="purpose-collection-section" aria-label="${escapeHTML(collection.title)} collection">
                     <div class="purpose-collection-intro">
-                        <div class="purpose-collection-image">
+                        <div class="purpose-collection-image${coverIsVideo ? " project-detail-video-autoplay" : ""}">
                             ${coverMarkup}
                         </div>
                         <div class="purpose-collection-copy">
