@@ -2233,3 +2233,35 @@ nav {
         max-height: 540px;
     }
 }
+
+
+/* Project media — immersive, near full-viewport presentation */
+.project-showcase .project-carousel {
+    height: clamp(600px, 90svh, 1120px);
+    min-height: 600px;
+    max-height: 1120px;
+}
+
+@media (max-width: 900px) {
+    .project-showcase .project-carousel {
+        height: clamp(500px, 82svh, 900px);
+        min-height: 500px;
+        max-height: 900px;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase .project-carousel {
+        height: clamp(430px, 76svh, 720px);
+        min-height: 430px;
+        max-height: 720px;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase .project-carousel {
+        height: clamp(390px, 72svh, 640px);
+        min-height: 390px;
+        max-height: 640px;
+    }
+}
