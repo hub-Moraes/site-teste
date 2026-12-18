@@ -314,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <figure class="project-detail-media project-detail-video project-detail-video-autoplay">
                                     <video src="${safeSource}" autoplay muted loop playsinline preload="metadata" aria-label="${title} project video ${index + 1}"></video>
                                     <button class="project-detail-sound-toggle" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>
                                     </button>
                                 </figure>
                             `;
@@ -348,8 +348,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     button.setAttribute("aria-label", video.muted ? "Activate sound" : "Mute sound");
                     button.setAttribute("title", video.muted ? "Activate sound" : "Mute sound");
                     button.innerHTML = video.muted
-                        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>'
-                        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>';
+                        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>'
+                        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
                 });
             });
         }
