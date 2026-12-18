@@ -3966,16 +3966,17 @@ nav {
    HEADER FIXED + TYPOGRAPHY AND PROJECT IMAGE POSITION
 ========================================================= */
 
-/* Keep the complete logo + menu header fixed to the viewport. */
+/* Header stays at the top of the document and scrolls away with the page. */
 #siteHeader.site-header {
-    position: fixed !important;
-    inset: 0 0 auto 0 !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
     display: flex !important;
     width: 100% !important;
     max-width: none !important;
-    z-index: 120 !important;
+    z-index: 50 !important;
     box-sizing: border-box;
-    pointer-events: auto;
 }
 
 /* Move the project artwork farther to the right on desktop. */
