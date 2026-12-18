@@ -3366,3 +3366,106 @@ nav {
         gap: 8px;
     }
 }
+
+
+/* =========================================================
+   PROJECT YEAR — RIGHT-ALIGNED BELOW THE IMAGE
+   O ano fica logo abaixo do carrossel, alinhado à direita.
+   Sua tipografia acompanha a capitular da descrição.
+========================================================= */
+
+.project-showcase-year-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 0;
+    padding: clamp(12px, 1.8vw, 22px) 0 0;
+    font-size: clamp(18px, 1.35vw, 22px);
+}
+
+.project-showcase-year-row .project-showcase-timeline-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.project-showcase-year-row .project-showcase-timeline-dot {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    margin-top: 0.15em;
+    border: 1px solid #f1efeb;
+    border-radius: 50%;
+    background: #050505;
+    box-shadow: none;
+}
+
+.project-showcase-year-row .project-showcase-timeline-year {
+    display: block;
+    padding: 0;
+    color: #f1efeb;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.45em;
+    font-weight: 400;
+    line-height: 0.76;
+    letter-spacing: 0;
+    font-variant-numeric: lining-nums;
+}
+
+.project-showcase-caption {
+    display: block !important;
+    width: min(100%, 430px);
+    max-width: 430px;
+    margin-left: 0 !important;
+    padding-top: clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+.project-showcase-text-column {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-year-row {
+        font-size: clamp(18px, 2vw, 21px);
+        padding-top: 14px;
+    }
+
+    .project-showcase-caption {
+        width: min(100%, 430px);
+        max-width: 430px;
+        padding-top: 1.75rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-showcase-year-row {
+        font-size: 18px;
+        padding-top: 12px;
+    }
+
+    .project-showcase-year-row .project-showcase-timeline-year {
+        font-size: 3.1em;
+    }
+
+    .project-showcase-caption {
+        width: 100%;
+        max-width: 430px;
+        padding-top: 1.5rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase-year-row {
+        font-size: 16px;
+    }
+
+    .project-showcase-year-row .project-showcase-timeline-year {
+        font-size: 2.9em;
+    }
+}
