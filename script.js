@@ -202,199 +202,265 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     /* =========================================
-       ELEMENTOS DA PÁGINA DOS PROJETOS
+       CARROSSEIS INDEPENDENTES DOS PROJETOS
     ========================================= */
 
-    const projectSlots = document.querySelectorAll(".project-slot");
+    const projectsShowcase = document.getElementById("projectsShowcase");
 
-    const projectModal = document.getElementById("projectModal");
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (character) => {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+            };
 
-    const closeProjectBtn = document.getElementById("closeProjectBtn");
+            return entities[character];
+        });
+    }
 
-    const projectPageIndex = document.getElementById("projectPageIndex");
+    function getProjectMedia(project) {
+        const coverIsLocalAndUnavailable =
+            typeof project.cover === "string" &&
+            /^(\.\/)?public\//i.test(project.cover);
 
-    const projectPageCategory = document.getElementById("projectPageCategory");
+        const cover = coverIsLocalAndUnavailable ? [] : [project.cover];
 
-    const projectPageTitle = document.getElementById("projectPageTitle");
+        return [...cover, ...(project.gallery || [])].filter(
+            (source, index, sources) =>
+                Boolean(source) && sources.indexOf(source) === index,
+        );
+    }
 
-    const projectPageDescription = document.getElementById(
-        "projectPageDescription",
-    );
+    function createProjectSlide(source, project, index) {
+        const safeSource = escapeHTML(source);
+        const safeTitle = escapeHTML(project.title);
+        const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(source);
+        const activeClass = index === 0 ? " is-active" : "";
+        const ariaHidden = index === 0 ? "false" : "true";
 
-    const projectPageMeta = document.getElementById("projectPageMeta");
+        const media = isVideo
+            ? `<video
+                    src="${safeSource}"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    aria-label="Vídeo do projeto ${safeTitle}"
+                ></video>`
+            : `<img
+                    src="${safeSource}"
+                    alt="${safeTitle} — material ${index + 1}"
+                    loading="${index === 0 ? "eager" : "lazy"}"
+                />`;
 
-    const projectPageCover = document.getElementById("projectPageCover");
+        return `<div
+            class="project-carousel-slide${activeClass}"
+            data-slide-index="${index}"
+            aria-hidden="${ariaHidden}"
+        >${media}</div>`;
+    }
 
-    const projectPageGallery = document.getElementById("projectPageGallery");
+    function renderProjectShowcase() {
+        if (!projectsShowcase) return;
 
-    /* =========================================
-       ABRIR PROJETO
-    ========================================= */
+        projectsShowcase.innerHTML = projectsData
+            .map((project, projectIndex) => {
+                const media = getProjectMedia(project);
 
-    function openProjectPage(index) {
-        const project = projectsData[index];
+                if (media.length === 0) return "";
 
-        if (!project || !projectModal) return;
-
-        const formattedIndex = String(index + 1).padStart(2, "0");
-
-        const totalProjects = String(projectsData.length).padStart(2, "0");
-
-        projectPageIndex.textContent = `${formattedIndex} / ${totalProjects}`;
-
-        projectPageCategory.textContent = project.category;
-
-        projectPageTitle.textContent = project.title;
-
-        projectPageDescription.textContent = project.description;
-
-        projectPageMeta.innerHTML = `
-            <div class="meta-item">
-                <span>Cliente</span>
-                <strong>${project.client}</strong>
-            </div>
-
-            <div class="meta-item">
-                <span>Ano</span>
-                <strong>${project.year}</strong>
-            </div>
-        `;
-
-        // Renderiza a capa como vídeo ou imagem, conforme a extensão do arquivo.
-        if (projectPageCover) {
-            // Interrompe e remove qualquer mídia do projeto aberto anteriormente.
-            const previousVideo = projectPageCover.querySelector("video");
-
-            if (previousVideo) {
-                previousVideo.pause();
-                previousVideo.removeAttribute("src");
-                previousVideo.load();
-            }
-
-            projectPageCover.innerHTML = "";
-
-            const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(project.cover);
-
-            if (isVideo) {
-                const video = document.createElement("video");
-
-                video.src = project.cover;
-                video.autoplay = true;
-                video.muted = true;
-                video.loop = true;
-                video.playsInline = true;
-                video.preload = "metadata";
-                video.setAttribute(
-                    "aria-label",
-                    `Vídeo de apresentação do projeto ${project.title}`,
-                );
-
-                projectPageCover.appendChild(video);
-
-                // O autoplay pode ser bloqueado pelo navegador; muted + playsinline
-                // permitem a reprodução automática na maioria dos navegadores.
-                const playPromise = video.play();
-
-                if (playPromise !== undefined) {
-                    playPromise.catch((error) => {
-                        console.warn(
-                            "A reprodução automática do vídeo foi bloqueada:",
-                            error,
-                        );
-                    });
-                }
-            } else {
-                const image = document.createElement("img");
-
-                image.src = project.cover;
-                image.alt = `Capa do projeto ${project.title}`;
-                image.loading = "eager";
-
-                projectPageCover.appendChild(image);
-            }
-        }
-
-        projectPageGallery.innerHTML = project.gallery
-            .map((imgUrl, idx) => {
-                const isLastOdd =
-                    project.gallery.length % 2 !== 0 &&
-                    idx === project.gallery.length - 1;
+                const safeTitle = escapeHTML(project.title);
+                const safeClient = escapeHTML(project.client);
+                const safeYear = escapeHTML(project.year);
+                const safeCategory = escapeHTML(project.category);
+                const safeDescription = escapeHTML(project.description);
+                const totalSlides = String(media.length).padStart(2, "0");
 
                 return `
-                    <div class="project-gallery-item ${isLastOdd ? "wide" : ""}">
-                        <img
-                            src="${imgUrl}"
-                            alt="${project.title} - Imagem ${idx + 1}"
-                            loading="lazy"
-                        />
-                    </div>
+                    <article
+                        class="project-showcase"
+                        id="project-${projectIndex + 1}"
+                        aria-label="${safeTitle} — projeto ${projectIndex + 1}"
+                    >
+                        <aside class="project-showcase-rail">
+                            <span class="project-showcase-rail-title">
+                                ${safeTitle} · ${safeClient} · ${safeYear}
+                            </span>
+                        </aside>
+
+                        <div class="project-showcase-main">
+                            <div
+                                class="project-carousel"
+                                data-active-index="0"
+                                tabindex="0"
+                                role="region"
+                                aria-label="Carrossel de materiais do projeto ${safeTitle}"
+                            >
+                                <div class="project-carousel-track">
+                                    ${media
+                                        .map((source, index) =>
+                                            createProjectSlide(source, project, index),
+                                        )
+                                        .join("")}
+                                </div>
+
+                                <div class="project-carousel-controls">
+                                    <button
+                                        class="project-carousel-arrow"
+                                        type="button"
+                                        data-direction="-1"
+                                        aria-label="Material anterior de ${safeTitle}"
+                                    >&#8249;</button>
+                                    <button
+                                        class="project-carousel-arrow"
+                                        type="button"
+                                        data-direction="1"
+                                        aria-label="Próximo material de ${safeTitle}"
+                                    >&#8250;</button>
+                                </div>
+
+                                <span
+                                    class="project-carousel-count"
+                                    aria-live="polite"
+                                >01 / ${totalSlides}</span>
+                            </div>
+
+                            <div class="project-showcase-caption">
+                                <div class="project-showcase-copy">
+                                    <span class="project-showcase-category">
+                                        ${safeCategory}
+                                    </span>
+                                    <p class="project-showcase-description">
+                                        ${safeDescription}
+                                    </p>
+                                </div>
+
+                                <div class="project-showcase-meta">
+                                    <div class="project-showcase-meta-item">
+                                        <span>Cliente</span>
+                                        <strong>${safeClient}</strong>
+                                    </div>
+                                    <div class="project-showcase-meta-item">
+                                        <span>Ano</span>
+                                        <strong>${safeYear}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 `;
             })
             .join("");
 
-        projectModal.scrollTop = 0;
+        projectsShowcase.querySelectorAll(".project-carousel").forEach((carousel) => {
+            const slides = Array.from(
+                carousel.querySelectorAll(".project-carousel-slide"),
+            );
+            const counter = carousel.querySelector(".project-carousel-count");
 
-        projectModal.classList.add("active");
+            if (slides.length <= 1) {
+                carousel
+                    .querySelectorAll(".project-carousel-arrow")
+                    .forEach((button) => (button.hidden = true));
+            }
 
-        projectModal.setAttribute("aria-hidden", "false");
+            function showSlide(nextIndex) {
+                if (slides.length === 0) return;
 
-        document.body.style.overflow = "hidden";
-    }
+                const normalizedIndex =
+                    (nextIndex + slides.length) % slides.length;
 
-    /* =========================================
-       FECHAR PROJETO
-    ========================================= */
+                slides.forEach((slide, index) => {
+                    const isActive = index === normalizedIndex;
+                    const video = slide.querySelector("video");
 
-    function closeProjectPage() {
-        if (!projectModal) return;
+                    slide.classList.toggle("is-active", isActive);
+                    slide.setAttribute("aria-hidden", String(!isActive));
 
-        projectModal.classList.remove("active");
+                    if (video) {
+                        if (isActive) {
+                            const playPromise = video.play();
 
-        projectModal.setAttribute("aria-hidden", "true");
+                            if (playPromise && typeof playPromise.catch === "function") {
+                                playPromise.catch(() => {
+                                    // O carrossel continua utilizável mesmo sem autoplay.
+                                });
+                            }
+                        } else {
+                            video.pause();
+                        }
+                    }
+                });
 
-        // Para o vídeo da capa ao fechar o projeto.
-        const activeVideo = projectPageCover?.querySelector("video");
+                carousel.dataset.activeIndex = String(normalizedIndex);
 
-        if (activeVideo) {
-            activeVideo.pause();
-            activeVideo.removeAttribute("src");
-            activeVideo.load();
-        }
+                if (counter) {
+                    counter.textContent =
+                        `${String(normalizedIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+                }
+            }
 
-        document.body.style.overflow = "";
-    }
+            carousel
+                .querySelectorAll(".project-carousel-arrow")
+                .forEach((button) => {
+                    button.addEventListener("click", () => {
+                        const currentIndex = Number(
+                            carousel.dataset.activeIndex || 0,
+                        );
+                        const direction = Number(button.dataset.direction || 1);
 
-    /* =========================================
-       EVENTOS DOS PROJETOS
-    ========================================= */
+                        showSlide(currentIndex + direction);
+                    });
+                });
 
-    projectSlots.forEach((slot) => {
-        const id = Number(slot.dataset.projectId);
+            carousel.addEventListener("keydown", (event) => {
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+                    return;
+                }
 
-        slot.addEventListener("click", () => {
-            openProjectPage(id);
-        });
-
-        slot.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
 
-                openProjectPage(id);
-            }
-        });
-    });
+                const currentIndex = Number(
+                    carousel.dataset.activeIndex || 0,
+                );
 
-    if (closeProjectBtn) {
-        closeProjectBtn.addEventListener("click", closeProjectPage);
+                showSlide(currentIndex + (event.key === "ArrowRight" ? 1 : -1));
+            });
+
+            let touchStartX = 0;
+
+            carousel.addEventListener(
+                "touchstart",
+                (event) => {
+                    touchStartX = event.changedTouches[0]?.screenX || 0;
+                },
+                { passive: true },
+            );
+
+            carousel.addEventListener(
+                "touchend",
+                (event) => {
+                    const touchEndX = event.changedTouches[0]?.screenX || 0;
+                    const distance = touchEndX - touchStartX;
+
+                    if (Math.abs(distance) < 45) return;
+
+                    const currentIndex = Number(
+                        carousel.dataset.activeIndex || 0,
+                    );
+
+                    showSlide(currentIndex + (distance < 0 ? 1 : -1));
+                },
+                { passive: true },
+            );
+
+            showSlide(0);
+        });
     }
 
-    document.addEventListener("keydown", (event) => {
-        if (
-            event.key === "Escape" &&
-            projectModal &&
-            projectModal.classList.contains("active")
-        ) {
-            closeProjectPage();
-        }
-    });
+    renderProjectShowcase();
+
 });
