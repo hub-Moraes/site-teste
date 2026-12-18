@@ -4764,3 +4764,64 @@ nav {
     font-size: clamp(36px, 6vw, 92px) !important;
     text-transform: none !important;
 }
+
+
+/* PURPOSE — COMPACT MASONRY GALLERY */
+body[data-project="purpose"] .project-detail-gallery {
+    display: block !important;
+    columns: 3;
+    column-gap: clamp(8px, 1vw, 14px);
+}
+body[data-project="purpose"] .project-detail-media {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 clamp(8px, 1vw, 14px);
+    break-inside: avoid;
+    vertical-align: top;
+    background: transparent;
+}
+body[data-project="purpose"] .project-detail-media img,
+body[data-project="purpose"] .project-detail-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+}
+body[data-project="purpose"] .project-detail-video-autoplay {
+    position: relative;
+    overflow: hidden;
+}
+body[data-project="purpose"] .project-detail-sound-toggle {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+    background: rgba(0,0,0,.62);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+body[data-project="purpose"] .project-detail-sound-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+@media (max-width: 900px) {
+    body[data-project="purpose"] .project-detail-gallery { columns: 2; }
+}
+@media (max-width: 560px) {
+    body[data-project="purpose"] .project-detail-gallery { columns: 1; }
+}
