@@ -4039,3 +4039,9 @@ nav.fixed {
 .project-showcase-caption > .project-showcase-timeline-year {
     font-style: normal !important;
 }
+
+
+/* Project year — light font weight. */
+.project-showcase-caption > .project-showcase-timeline-year {
+    font-weight: 300 !important;
+}
