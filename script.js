@@ -307,14 +307,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 files: ["DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg",]
             },
             {
-                title: "Oldschool",
+                title: "Old School",
                 eyebrow: "Photography & art direction",
                 cover: "public/purpose/oldschool/IMG_1954.JPG",
                 description: "A photographic collection with an intentionally nostalgic atmosphere. The images focus on texture, character and spontaneous moments, brought together through a consistent art direction.",
                 files: ["IMG_1955.JPG","IMG_9259.jpg","IMG_9264.jpg","IMG_9266.jpg","IMG_9267.jpg","IMG_9272.jpg","IMG_9325.jpg","IMG_9336.jpg","IMG_9338.jpg","IMG_9363.jpg","IMG_9374.jpg","IMG_9379.jpg","IMG_9462.jpg","IMG_9466.jpg"]
             },
             {
-                title: "Writing",
+                title: "Street Writing",
                 eyebrow: "Typography & graphic experiments",
                 cover: "public/purpose/writing/animacao.mp4",
                 description: "A typographic exploration that treats lettering as image. Graphic compositions and motion bring together expressive forms, rhythm and visual experimentation.",
