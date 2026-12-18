@@ -4888,3 +4888,42 @@ body[data-project="purpose"] .purpose-collection-copy > p:last-child {
         margin-bottom: 14px;
     }
 }
+
+
+/* PURPOSE — DISTINCT COLLECTION SECTIONS */
+body[data-project="purpose"] .purpose-collection-section {
+    margin: 0 0 clamp(64px, 9vw, 132px);
+}
+body[data-project="purpose"] .purpose-collection-section:last-of-type {
+    margin-bottom: clamp(48px, 7vw, 96px);
+}
+body[data-project="purpose"] .purpose-collection-intro {
+    margin-bottom: clamp(22px, 3vw, 42px) !important;
+}
+body[data-project="purpose"] .purpose-collection-gallery {
+    display: block !important;
+    columns: 3;
+    column-gap: clamp(8px, 1vw, 14px);
+}
+body[data-project="purpose"] .purpose-collection-gallery .project-detail-media {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 clamp(8px, 1vw, 14px);
+    break-inside: avoid;
+    vertical-align: top;
+    background: transparent;
+}
+body[data-project="purpose"] .purpose-collection-gallery .project-detail-media img,
+body[data-project="purpose"] .purpose-collection-gallery .project-detail-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+}
+@media (max-width: 900px) {
+    body[data-project="purpose"] .purpose-collection-gallery { columns: 2; }
+}
+@media (max-width: 560px) {
+    body[data-project="purpose"] .purpose-collection-gallery { columns: 1; }
+}
