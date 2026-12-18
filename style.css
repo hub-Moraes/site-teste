@@ -4243,10 +4243,10 @@ nav {
     z-index: 131 !important;
 }
 
-/* CAROUSEL ARROWS — SOFT SHADOW FOR CONTRAST ON LIGHT IMAGES */
+/* CAROUSEL ARROWS — STRONGER SHADOW FOR CONTRAST ON LIGHT IMAGES */
 .project-carousel-arrow svg {
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.48))
-        drop-shadow(0 0 5px rgba(0, 0, 0, 0.22));
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.78))
+        drop-shadow(0 0 6px rgba(0, 0, 0, 0.42));
 }
 
 /* PROJECT CAROUSELS — INCREASE PRESENTATION HEIGHT RESPONSIVELY */
