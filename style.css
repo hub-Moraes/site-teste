@@ -3645,3 +3645,122 @@ nav {
         top: 1.5rem;
     }
 }
+
+
+/* PROJECT SHOWCASE — RESTORE VERTICAL TITLES + TALLER IMAGES */
+.project-showcase {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+    align-items: start;
+    padding-left: clamp(64px, 5.5vw, 76px);
+}
+
+.project-showcase-rail {
+    display: flex !important;
+    position: relative;
+    z-index: 3;
+    justify-content: flex-end;
+    align-items: flex-start;
+    align-self: stretch;
+    min-height: 1px;
+    padding: 0 8px 0 0;
+    background: transparent;
+}
+
+.project-showcase-rail-title {
+    position: sticky;
+    top: 28px;
+    display: block;
+    max-height: calc(100svh - 56px);
+    margin: 0;
+    color: #e9e5df;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(12px, 0.82vw, 15px);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-align: center;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.project-showcase-main {
+    min-width: 0;
+    width: 100%;
+}
+
+.project-showcase .project-carousel {
+    height: clamp(720px, 96svh, 1320px);
+    min-height: 720px;
+    max-height: 1320px;
+}
+
+@media (max-width: 900px) {
+    .project-showcase {
+        grid-template-columns: 40px minmax(0, 1fr) !important;
+        padding-left: 56px;
+    }
+
+    .project-showcase-rail {
+        padding-right: 6px;
+    }
+
+    .project-showcase-rail-title {
+        top: 20px;
+        max-height: calc(100svh - 40px);
+        font-size: 11px;
+    }
+
+    .project-showcase .project-carousel {
+        height: clamp(600px, 88svh, 980px);
+        min-height: 600px;
+        max-height: 980px;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase {
+        grid-template-columns: 34px minmax(0, 1fr) !important;
+        padding-left: 48px;
+    }
+
+    .project-showcase-rail {
+        padding-right: 5px;
+    }
+
+    .project-showcase-rail-title {
+        top: 16px;
+        max-height: calc(100svh - 32px);
+        font-size: 10px;
+        line-height: 1.15;
+    }
+
+    .project-showcase .project-carousel {
+        height: clamp(500px, 80svh, 800px);
+        min-height: 500px;
+        max-height: 800px;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase {
+        grid-template-columns: 30px minmax(0, 1fr) !important;
+        padding-left: 42px;
+    }
+
+    .project-showcase-rail {
+        padding-right: 4px;
+    }
+
+    .project-showcase-rail-title {
+        font-size: 9px;
+    }
+
+    .project-showcase .project-carousel {
+        height: clamp(440px, 76svh, 700px);
+        min-height: 440px;
+        max-height: 700px;
+    }
+}
