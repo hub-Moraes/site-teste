@@ -4987,3 +4987,16 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
 @media (max-width: 560px) {
     body[data-project="purpose"] .purpose-collection-gallery { columns: 1; }
 }
+
+
+/* PROJECT COVERS — SLIGHTLY NARROWER HORIZONTAL WIDTH */
+.project-cover-frame {
+    width: 94%;
+    margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+    .project-cover-frame {
+        width: 96%;
+    }
+}
