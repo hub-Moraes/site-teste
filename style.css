@@ -3987,10 +3987,10 @@ nav.fixed {
 /* Use the site's main sans-serif typeface throughout project metadata. */
 .project-showcase-rail-title {
     font-family: "Inter", sans-serif !important;
-    font-size: clamp(15px, 1.05vw, 18px) !important;
+    font-size: clamp(20px, 1.55vw, 26px) !important;
     font-style: italic;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.025em;
 }
 
 .project-showcase-column-copy,
@@ -4017,18 +4017,18 @@ nav.fixed {
 
 @media (max-width: 900px) {
     .project-showcase-rail-title {
-        font-size: 14px !important;
+        font-size: 18px !important;
     }
 }
 
 @media (max-width: 600px) {
     .project-showcase-rail-title {
-        font-size: 12px !important;
+        font-size: 15px !important;
     }
 }
 
 @media (max-width: 380px) {
     .project-showcase-rail-title {
-        font-size: 11px !important;
+        font-size: 13px !important;
     }
 }
