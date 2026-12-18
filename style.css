@@ -3627,3 +3627,21 @@ nav {
         font-size: 2.9em;
     }
 }
+
+
+/* PROJECT YEAR — align its vertical start with the description text */
+.project-showcase-caption > .project-showcase-timeline-year {
+    top: clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+@media (max-width: 900px) {
+    .project-showcase-caption > .project-showcase-timeline-year {
+        top: 1.75rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-showcase-caption > .project-showcase-timeline-year {
+        top: 1.5rem;
+    }
+}
