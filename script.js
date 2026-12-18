@@ -308,6 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             {
                 title: "Old School",
+                folder: "oldschool",
                 eyebrow: "Photography & art direction",
                 cover: "public/purpose/oldschool/IMG_1954.JPG",
                 description: "A photographic collection with an intentionally nostalgic atmosphere. The images focus on texture, character and spontaneous moments, brought together through a consistent art direction.",
@@ -315,6 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             {
                 title: "Street Writing",
+                folder: "writing",
                 eyebrow: "Typography & graphic experiments",
                 cover: "public/purpose/writing/animacao.mp4",
                 description: "A typographic exploration that treats lettering as image. Graphic compositions and motion bring together expressive forms, rhythm and visual experimentation.",
@@ -355,7 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? `<video src="${escapeHTML(coverSource)}" autoplay muted loop playsinline preload="metadata" aria-label="${escapeHTML(collection.title)} collection cover"></video><button class="project-detail-sound-toggle" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg></button>`
                 : `<img src="${escapeHTML(coverSource)}" alt="${escapeHTML(collection.title)} collection cover" loading="${collectionIndex === 0 ? "eager" : "lazy"}">`;
             const gallery = collection.files.map((file) =>
-                renderMedia("public/purpose/" + collection.title.toLowerCase().replace(/ /g, "-") + "/" + file, collection.title, collectionIndex)
+                renderMedia("public/purpose/" + (collection.folder || collection.title.toLowerCase().replace(/ /g, "-")) + "/" + file, collection.title, collectionIndex)
             ).join("");
             return `
                 <section class="purpose-collection-section" aria-label="${escapeHTML(collection.title)} collection">
