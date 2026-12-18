@@ -4300,3 +4300,48 @@ nav {
         max-height: 780px !important;
     }
 }
+
+/* VIDEO SOUND TOGGLE — VISIBLE ONLY ON VIDEO SLIDES */
+.project-video-sound {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.58);
+    color: #ffffff;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+.project-video-sound:hover {
+    background: rgba(0, 0, 0, 0.82);
+    transform: scale(1.06);
+}
+
+.project-video-sound:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.project-video-sound svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 600px) {
+    .project-video-sound { top: 12px; left: 12px; width: 40px; height: 40px; }
+}
