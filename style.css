@@ -3764,3 +3764,42 @@ nav {
         max-height: 700px;
     }
 }
+
+
+/* PROJECT DESCRIPTION — WIDER READING COLUMN */
+.project-showcase-text-column {
+    width: min(560px, calc(100% - 56px));
+    max-width: 560px;
+}
+
+.project-showcase-column-copy {
+    max-width: 560px;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-text-column {
+        width: min(520px, calc(100% - 56px));
+        max-width: 520px;
+    }
+
+    .project-showcase-column-copy {
+        max-width: 520px;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-showcase-text-column {
+        width: calc(100% - 48px);
+        max-width: none;
+    }
+
+    .project-showcase-column-copy {
+        max-width: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase-text-column {
+        width: calc(100% - 46px);
+    }
+}
