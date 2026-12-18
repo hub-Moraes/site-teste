@@ -3766,24 +3766,24 @@ nav {
 }
 
 
-/* PROJECT DESCRIPTION — WIDER READING COLUMN */
+/* PROJECT DESCRIPTION — CONTROLLED WIDTH INCREASE */
 .project-showcase-text-column {
-    width: min(560px, calc(100% - 56px));
-    max-width: 560px;
+    width: min(470px, calc(100% - 56px));
+    max-width: 470px;
 }
 
 .project-showcase-column-copy {
-    max-width: 560px;
+    max-width: 470px;
 }
 
 @media (max-width: 900px) {
     .project-showcase-text-column {
-        width: min(520px, calc(100% - 56px));
-        max-width: 520px;
+        width: min(450px, calc(100% - 56px));
+        max-width: 450px;
     }
 
     .project-showcase-column-copy {
-        max-width: 520px;
+        max-width: 450px;
     }
 }
 
