@@ -4128,3 +4128,13 @@ nav {
 #logos .logos-eyebrow {
     display: none !important;
 }
+
+
+/* Match project title family and responsive size to the Logos heading; retain Thin weight. */
+.project-showcase-rail-title {
+    font-family: "Inter", sans-serif !important;
+    font-size: clamp(42px, 6vw, 76px) !important;
+    font-weight: 100 !important;
+    font-style: normal !important;
+    letter-spacing: -0.075em;
+}
