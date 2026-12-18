@@ -290,7 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
         projectDetail.innerHTML = `
             <header class="project-detail-header">
                 <a class="project-back-link" href="../index.html#projects">← All projects</a>
-                <span class="project-detail-index">${year}</span>
+                <span class="project-detail-index">${title}</span>
             </header>
             <section class="project-detail-intro">
                 <h1>${title}</h1>
