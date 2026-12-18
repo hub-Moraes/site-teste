@@ -304,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     "IMG_6460-2.jpg","IMG_6465-2.jpg","IMG_6478-2.jpg","IMG_6491-2.jpg",
                     "IMG_6506-2.jpg","amostra1.jpg","animacao.mp4","dedos-marcianos.png",
                     "espaguete.png","gorro.png","mb_c1.jpg","mb_g1.jpg","mb_m1.jpg",
-                    "mb_p.jpg","pc_c.jpg","pc_g.jpg","pc_m.jpg","pc_p.jpg","pirulito.png",
+                    "mb_p.jpg","pirulito.png",
                     "sopa-astronauta.png","video.mp4"
                 ]
             },
@@ -313,14 +313,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 eyebrow: "Brand identity & applications",
                 cover: "public/purpose/authentic/AUTHENTIC1.jpg",
                 description: "A visual identity built around authenticity and a distinctive point of view. The collection explores graphic elements, color and typography across a coordinated set of brand applications.",
-                files: ["Sem Título-2.jpg","lava.png","mb_b1.jpg","mb_p1.jpg","mb_pa1.jpg","pc_b.jpg","pc_p.jpg","pc_pa.jpg","pc_sem.jpg"]
+                files: ["Sem Título-2.jpg","lava.png","mb_b1.jpg","mb_p1.jpg","mb_pa1.jpg",]
             },
             {
                 title: "Linguage",
                 eyebrow: "Visual identity & editorial applications",
                 cover: "public/purpose/linguage/hand.jpg",
                 description: "An exploration of visual language through image-making, typography and applied identity. The pieces form a consistent graphic system across different formats and contexts.",
-                files: ["Copy of DSC07409.jpg","DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg","pc_b.jpg","pc_v.jpg"]
+                files: ["Copy of DSC07409.jpg","DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg",]
             },
             {
                 title: "Oldschool",
@@ -334,7 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 eyebrow: "Typography & graphic experiments",
                 cover: "public/purpose/writing/cap.png",
                 description: "A typographic exploration that treats lettering as image. Graphic compositions and motion bring together expressive forms, rhythm and visual experimentation.",
-                files: ["animacao.mp4","mb_r1.jpg","mb_ro1.jpg","mb_v1.jpg","pc_r.jpg","pc_ro.jpg","pc_v.jpg","stamp.png","street writing.jpg"]
+                files: ["animacao.mp4","mb_r1.jpg","mb_ro1.jpg","mb_v1.jpg","stamp.png","street writing.jpg"]
             }
         ];
 
