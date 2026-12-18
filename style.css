@@ -5076,3 +5076,21 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
         transform: translateX(98px) rotate(180deg) !important;
     }
 }
+
+
+/* PROJECT SHOWCASE — FLUSH THE VERTICAL TITLE TO THE IMAGE EDGE */
+.project-showcase-rail-title {
+    transform: rotate(180deg) !important;
+}
+
+@media (max-width: 600px) {
+    .project-showcase-rail-title {
+        transform: translateX(-84px) rotate(180deg) !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase-rail-title {
+        transform: translateX(-84px) rotate(180deg) !important;
+    }
+}
