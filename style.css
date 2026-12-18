@@ -4122,3 +4122,9 @@ nav {
     font-weight: 800 !important;
     letter-spacing: -0.075em;
 }
+
+
+/* Ensure the logo gallery eyebrow never appears above its title. */
+#logos .logos-eyebrow {
+    display: none !important;
+}
