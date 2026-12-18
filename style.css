@@ -3554,3 +3554,76 @@ nav {
         font-size: 16px;
     }
 }
+
+
+/* PROJECT YEAR — SAME CAPITULAR SCALE, VERTICAL COUNTERCLOCKWISE */
+.project-showcase-caption {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    font-size: clamp(18px, 1.35vw, 22px);
+}
+
+.project-showcase-text-column {
+    display: block;
+    width: min(430px, calc(100% - 56px));
+    max-width: 430px;
+    min-width: 0;
+}
+
+.project-showcase-caption > .project-showcase-timeline-year {
+    position: absolute;
+    top: 0;
+    right: 0.76em;
+    display: block;
+    margin: 0;
+    padding: 0;
+    color: #f1efeb;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.45em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 0.76;
+    letter-spacing: 0;
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+    text-align: right;
+    transform: rotate(-90deg);
+    transform-origin: top right;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-caption {
+        font-size: clamp(18px, 2vw, 21px);
+    }
+}
+
+@media (max-width: 640px) {
+    .project-showcase-caption {
+        font-size: 18px;
+    }
+
+    .project-showcase-text-column {
+        width: calc(100% - 48px);
+        max-width: none;
+    }
+
+    .project-showcase-caption > .project-showcase-timeline-year {
+        font-size: 3.1em;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase-caption {
+        font-size: 16px;
+    }
+
+    .project-showcase-text-column {
+        width: calc(100% - 46px);
+    }
+
+    .project-showcase-caption > .project-showcase-timeline-year {
+        font-size: 2.9em;
+    }
+}
