@@ -234,7 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <span class="project-cover-cta">View project <span>↗</span></span>
                                 </div>
                             </a>
-                            ${coverIsVideo ? '<button class="project-cover-sound" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5-6"></path></svg></button>' : ""}
+                            ${coverIsVideo ? '<button class="project-cover-sound" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg></button>' : ""}
                         </div>
                         <div class="project-showcase-caption">
                             <div class="project-showcase-text-column">
@@ -258,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 button.setAttribute("aria-label", video.muted ? "Activate sound" : "Mute sound");
                 button.setAttribute("title", video.muted ? "Activate sound" : "Mute sound");
                 button.innerHTML = video.muted
-                    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5-6"></path></svg>'
+                    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>'
                     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
             });
         });
@@ -352,7 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const coverSource = collection.cover.startsWith("public/") ? "../" + collection.cover : collection.cover;
             const coverIsVideo = isVideoSource(collection.cover);
             const coverMarkup = coverIsVideo
-                ? `<video src="${escapeHTML(coverSource)}" autoplay muted loop playsinline preload="metadata" aria-label="${escapeHTML(collection.title)} collection cover"></video><button class="project-detail-sound-toggle" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5-6"></path></svg></button>`
+                ? `<video src="${escapeHTML(coverSource)}" autoplay muted loop playsinline preload="metadata" aria-label="${escapeHTML(collection.title)} collection cover"></video><button class="project-detail-sound-toggle" type="button" aria-label="Activate sound" title="Activate sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg></button>`
                 : `<img src="${escapeHTML(coverSource)}" alt="${escapeHTML(collection.title)} collection cover" loading="${collectionIndex === 0 ? "eager" : "lazy"}">`;
             const gallery = collection.files.map((file) =>
                 renderMedia("public/purpose/" + collection.title.toLowerCase().replace(/ /g, "-") + "/" + file, collection.title, collectionIndex)
@@ -406,7 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 button.setAttribute("aria-label", video.muted ? "Activate sound" : "Mute sound");
                 button.setAttribute("title", video.muted ? "Activate sound" : "Mute sound");
                 button.innerHTML = video.muted
-                    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5-6"></path></svg>'
+                    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="m16 9 5 6"></path><path d="m21 9-5 6"></path></svg>'
                     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
             });
         });
