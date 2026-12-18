@@ -282,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const title = escapeHTML(project.title);
+        const title = escapeHTML(project.title.charAt(0).toUpperCase() + project.title.slice(1).toLowerCase());
         const year = escapeHTML(project.year);
         const media = getProjectMedia(project);
 
