@@ -108,116 +108,14 @@
                 ></div>
             </section>
 
-            <!-- PROJECTS SECTION -->
-            <section id="projects" class="projects-section">
+            <!-- PROJECTS SECTION — EDITORIAL CAROUSEL SHOWCASE -->
+            <section id="projects" class="projects-section projects-showcase-section">
                 <div class="projects-container">
-                    <div class="organic-grid">
-                        <article
-                            class="project-slot slot-1 reveal"
-                            data-project-id="0"
-                            tabindex="0"
-                            role="button"
-                            aria-label="Open Purpose project"
-                        >
-                            <img
-                                src="public/purpose/linguage/Copy of DSC07409.jpg"
-                                alt="UI/UX — Kinetix"
-                                loading="lazy"
-                            />
-                        </article>
-
-                        <article
-                            class="project-slot slot-2 reveal"
-                            data-project-id="1"
-                            tabindex="0"
-                            role="button"
-                            aria-label="Open Editorial project — Forma"
-                        >
-                            <img
-                                src="public/missionx/Logo.jpg"
-                                alt="UI/UX — Kinetix"
-                                loading="lazy"
-                            />
-                        </article>
-
-                        <article
-                            class="project-slot slot-3 reveal"
-                            data-project-id="2"
-                            tabindex="0"
-                            role="button"
-                            aria-label="Open UI/UX project — Kinetix"
-                        >
-                            <video
-                                src="public/orlae/download.mp4"
-                                autoplay
-                                muted
-                                loop
-                                playsinline
-                                preload="metadata"
-                                aria-label="Purpose project cover video"
-                            ></video>
-                        </article>
-
-                        <article
-                            class="project-slot slot-4 reveal"
-                            data-project-id="3"
-                            tabindex="0"
-                            role="button"
-                            aria-label="Open Packaging project — Nômade"
-                        >
-                            <img
-                                src="public/ledforum/capa.png"
-                                alt="Packaging — Nômade"
-                                loading="lazy"
-                            />
-                        </article>
-
-                        <article
-                            class="project-slot slot-5 reveal"
-                            data-project-id="4"
-                            tabindex="0"
-                            role="button"
-                            aria-label="Open Campaign project — Monolith"
-                        >
-                            <video
-                                src="public/social-media/download (1).mp4"
-                                autoplay
-                                muted
-                                loop
-                                playsinline
-                                preload="metadata"
-                                aria-label="Purpose project cover video"
-                            ></video>
-                        </article>
-
-                        <article
-                            class="project-slot slot-6 reveal"
-                            data-project-id="5"
-                            tabindex="0"
-                            role="button"
-                            aria-label="Open Rebranding project — Vértice"
-                        >
-                            <img
-                                src="public/sfs-fins/cartao.jpg"
-                                alt="Web Experience — Solis"
-                                loading="lazy"
-                            />
-                        </article>
-
-                        <article
-                            class="project-slot slot-7 reveal"
-                            data-project-id="6"
-                            tabindex="0"
-                            role="button"
-                            aria-label="Open Web Experience project — Solis"
-                        >
-                            <img
-                                src="public/shoes-streetwear/shoes - Copia.png"
-                                alt="Web Experience — Solis"
-                                loading="lazy"
-                            />
-                        </article>
-                    </div>
+                    <div
+                        id="projectsShowcase"
+                        class="projects-showcase"
+                        aria-label="Selected design projects"
+                    ></div>
                 </div>
             </section>
 
@@ -267,67 +165,6 @@
                 </div>
             </section>
         </main>
-
-        <!-- PROJECT DETAIL VIEW -->
-        <div
-            id="projectModal"
-            class="project-page"
-            aria-hidden="true"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="projectPageTitle"
-        >
-            <div class="project-page-topbar">
-                <button
-                    id="closeProjectBtn"
-                    class="project-back-btn"
-                    aria-label="Back to portfolio"
-                >
-                    <span aria-hidden="true">&larr;</span> Back to projects
-                </button>
-
-                <span id="projectPageIndex" class="project-page-index"
-                    >01 / 08</span
-                >
-            </div>
-
-            <div class="project-page-content">
-                <div class="project-hero-split">
-                    <div class="project-info-left">
-                        <span
-                            id="projectPageCategory"
-                            class="project-page-category"
-                        ></span>
-                        <h2
-                            id="projectPageTitle"
-                            class="project-page-title"
-                        ></h2>
-                        <p
-                            id="projectPageDescription"
-                            class="project-page-description"
-                        ></p>
-                        <div
-                            id="projectPageMeta"
-                            class="project-page-meta"
-                        ></div>
-                    </div>
-
-                    <div class="project-cover-right">
-                        <div
-                            id="projectPageCover"
-                            class="project-cover-media"
-                        ></div>
-                    </div>
-                </div>
-
-                <div class="project-gallery-bottom">
-                    <div
-                        id="projectPageGallery"
-                        class="project-gallery-grid"
-                    ></div>
-                </div>
-            </div>
-        </div>
 
         <!-- FOOTER / CONTACT -->
         <footer
