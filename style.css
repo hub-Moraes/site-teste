@@ -5046,3 +5046,19 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
         transform: translateX(7px) rotate(180deg) !important;
     }
 }
+
+
+/* PROJECT SHOWCASE — TITLE FLUSH AGAINST THE COVER */
+.project-showcase-rail {
+    padding-right: 0 !important;
+}
+
+.project-showcase-rail-title {
+    transform: translateX(20px) rotate(180deg) !important;
+}
+
+@media (max-width: 600px) {
+    .project-showcase-rail-title {
+        transform: translateX(14px) rotate(180deg) !important;
+    }
+}
