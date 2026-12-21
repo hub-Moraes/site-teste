@@ -220,6 +220,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 : `<img src="${escapeHTML(cover)}" alt="${title} project cover" loading="${projectIndex < 2 ? "eager" : "lazy"}">`;
             const year = escapeHTML(project.year);
             const slug = getProjectSlug(project);
+            const descriptionMarkup = slug === "purpose"
+                ? project.description.split(/\\n\\s*\\n/).map((paragraph) => `<p class="project-showcase-column-copy">${escapeHTML(paragraph)}</p>`).join("")
+                : `${descriptionMarkup}`;
 
             return `
                 <article class="project-showcase" id="project-${projectIndex + 1}" aria-label="${title} — project ${projectIndex + 1}">
