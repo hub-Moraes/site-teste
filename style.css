@@ -5242,3 +5242,17 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
         max-width: none !important;
     }
 }
+
+
+/* PURPOSE — CLEAR SPACING BETWEEN DESCRIPTION PARAGRAPHS */
+#project-1 .project-showcase-text-column > .project-showcase-column-copy + .project-showcase-column-copy {
+    margin-top: 1.15em;
+}
+
+#project-1 .project-showcase-text-column > .project-showcase-column-copy + .project-showcase-column-copy::first-letter {
+    float: none;
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
