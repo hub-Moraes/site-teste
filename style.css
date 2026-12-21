@@ -5176,3 +5176,36 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
 #project-1 .project-showcase-column-copy {
     white-space: pre-line;
 }
+
+
+/* PROJECT DESCRIPTIONS — SLIGHTLY WIDER READING COLUMN */
+.project-showcase-text-column {
+    width: min(540px, calc(100% - 56px)) !important;
+    max-width: 540px !important;
+}
+
+.project-showcase-column-copy {
+    max-width: 540px !important;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-text-column {
+        width: min(510px, calc(100% - 56px)) !important;
+        max-width: 510px !important;
+    }
+
+    .project-showcase-column-copy {
+        max-width: 510px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-showcase-text-column {
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    .project-showcase-column-copy {
+        max-width: none !important;
+    }
+}
