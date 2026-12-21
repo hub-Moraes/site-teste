@@ -5170,3 +5170,9 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
         font-size: 10px;
     }
 }
+
+
+/* PURPOSE — PRESERVE PARAGRAPH BREAKS IN THE PROJECT DESCRIPTION */
+#project-1 .project-showcase-column-copy {
+    white-space: pre-line;
+}
