@@ -5209,3 +5209,36 @@ body[data-project="purpose"] .purpose-collection-gallery .project-detail-media v
         max-width: none !important;
     }
 }
+
+
+/* PROJECT DESCRIPTIONS — MORE THAN HALF THE PAGE WIDTH */
+.project-showcase-text-column {
+    width: min(58vw, 900px) !important;
+    max-width: 900px !important;
+}
+
+.project-showcase-column-copy {
+    max-width: 900px !important;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-text-column {
+        width: min(58vw, 680px) !important;
+        max-width: 680px !important;
+    }
+
+    .project-showcase-column-copy {
+        max-width: 680px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-showcase-text-column {
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    .project-showcase-column-copy {
+        max-width: none !important;
+    }
+}
