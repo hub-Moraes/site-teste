@@ -221,8 +221,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const year = escapeHTML(project.year);
             const slug = getProjectSlug(project);
             const descriptionMarkup = slug === "purpose"
-                ? project.description.split(/\\n\\s*\\n/).map((paragraph) => `<p class="project-showcase-column-copy">${escapeHTML(paragraph)}</p>`).join("")
-                : `${descriptionMarkup}`;
+                ? project.description.split(/\n\s*\n/).map((paragraph) => `<p class="project-showcase-column-copy">${escapeHTML(paragraph)}</p>`).join("")
+                : `<p class="project-showcase-column-copy">${escapeHTML(project.description)}</p>`;
 
             return `
                 <article class="project-showcase" id="project-${projectIndex + 1}" aria-label="${title} — project ${projectIndex + 1}">
