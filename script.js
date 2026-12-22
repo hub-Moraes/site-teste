@@ -290,9 +290,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const purposeCollections = [
             {
                 title: "Fast Space Food",
-                eyebrow: "Visual identity & campaign",
+                eyebrow: "Campaign",
                 cover: "public/purpose/fast-space-food/IMG_6478-2.jpg",
-                description: "A playful fast-food universe imagined beyond Earth. An intergalactic visual language brings together expressive characters, food-inspired graphics and bold applications to create a humorous and memorable identity.",
+                description: "The collection was conceived around the idea of ​​an intergalactic fast-food joint an establishment located in space that offers a menu as unusual as the universe it inhabits. Options include astronaut soup and pasta with meteor meatballs combinations that explore the concept of space in a fun and creative way. The idea is to transport the fast-food concept to an extraterrestrial setting, blending gastronomy, science fiction, and a sense of humor into a lighthearted visual identity.",
                 files: [
                     "IMG_6163-2.jpg","IMG_6193-2.jpg","IMG_6235-2.jpg","IMG_6249-2.jpg",
                     "IMG_6460-2.jpg","IMG_6465-2.jpg","IMG_6491-2.jpg",
@@ -304,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
             {
                 title: "Linguage",
-                eyebrow: "Visual identity & editorial applications",
+                eyebrow: "Campaign",
                 cover: "public/purpose/linguage/Copy of DSC07409.jpg",
                 description: "An exploration of visual language through image-making, typography and applied identity. The pieces form a consistent graphic system across different formats and contexts.",
                 files: ["DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg",]
@@ -312,7 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 title: "Old School",
                 folder: "oldschool",
-                eyebrow: "Photography & art direction",
+                eyebrow: "Campaign",
                 cover: "public/purpose/oldschool/IMG_1954.JPG",
                 description: "A photographic collection with an intentionally nostalgic atmosphere. The images focus on texture, character and spontaneous moments, brought together through a consistent art direction.",
                 files: ["IMG_1955.JPG","IMG_9259.jpg","IMG_9264.jpg","IMG_9266.jpg","IMG_9267.jpg","IMG_9272.jpg","IMG_9325.jpg","IMG_9336.jpg","IMG_9338.jpg","IMG_9363.jpg","IMG_9374.jpg","IMG_9379.jpg","IMG_9462.jpg","IMG_9466.jpg"]
@@ -320,14 +320,14 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 title: "Street Writing",
                 folder: "writing",
-                eyebrow: "Typography & graphic experiments",
+                eyebrow: "Campaign",
                 cover: "public/purpose/writing/animacao.mp4",
                 description: "A typographic exploration that treats lettering as image. Graphic compositions and motion bring together expressive forms, rhythm and visual experimentation.",
                 files: ["stamp.png","mb_r1.jpg","mb_ro1.jpg","mb_v1.jpg","cap.png",]
             },
             {
                 title: "Authentic",
-                eyebrow: "Brand identity & applications",
+                eyebrow: "Campaign",
                 cover: "public/purpose/authentic/lava.png",
                 description: "A visual identity built around authenticity and a distinctive point of view. The collection explores graphic elements, color and typography across a coordinated set of brand applications.",
                 files: ["Sem Título-2.jpg","mb_b1.jpg","mb_p1.jpg","mb_pa1.jpg",]
