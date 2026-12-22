@@ -291,31 +291,24 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 title: "Fast Space Food",
                 eyebrow: "Campaign",
-                cover: "public/purpose/fast-space-food/IMG_6478-2.jpg",
+                cover: "public/purpose/fast-space-food/animacao.mp4",
                 description: "The collection was conceived around the idea of ​​an intergalactic fast-food joint an establishment located in space that offers a menu as unusual as the universe it inhabits. Options include astronaut soup and pasta with meteor meatballs combinations that explore the concept of space in a fun and creative way. The idea is to transport the fast-food concept to an extraterrestrial setting, blending gastronomy, science fiction, and a sense of humor into a lighthearted visual identity.",
                 files: [
                     "IMG_6163-2.jpg","IMG_6193-2.jpg","IMG_6235-2.jpg","IMG_6249-2.jpg",
                     "IMG_6460-2.jpg","IMG_6465-2.jpg","IMG_6491-2.jpg",
-                    "IMG_6506-2.jpg","amostra1.jpg","animacao.mp4","dedos-marcianos.png",
+                    "IMG_6506-2.jpg","amostra1.jpg","IMG_6478-2.jpg","dedos-marcianos.png",
                     "espaguete.png","gorro.png","mb_c1.jpg","mb_g1.jpg","mb_m1.jpg",
                     "mb_p.jpg","pirulito.png",
                     "sopa-astronauta.png","video.mp4"
                 ]
             },
             {
-                title: "Linguage",
-                eyebrow: "Campaign",
-                cover: "public/purpose/linguage/Copy of DSC07409.jpg",
-                description: "An exploration of visual language through image-making, typography and applied identity. The pieces form a consistent graphic system across different formats and contexts.",
-                files: ["DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg",]
-            },
-            {
                 title: "Old School",
                 folder: "oldschool",
                 eyebrow: "Campaign",
-                cover: "public/purpose/oldschool/IMG_1954.JPG",
+                cover: "public/purpose/oldschool/Old school Animação.mp4",
                 description: "A photographic collection with an intentionally nostalgic atmosphere. The images focus on texture, character and spontaneous moments, brought together through a consistent art direction.",
-                files: ["IMG_1955.JPG","IMG_9259.jpg","IMG_9264.jpg","IMG_9266.jpg","IMG_9267.jpg","IMG_9272.jpg","IMG_9325.jpg","IMG_9336.jpg","IMG_9338.jpg","IMG_9363.jpg","IMG_9374.jpg","IMG_9379.jpg","IMG_9462.jpg","IMG_9466.jpg"]
+                files: ["IMG_1954.JPG","IMG_1955.JPG","IMG_9259.jpg","IMG_9264.jpg","IMG_9266.jpg","IMG_9267.jpg","IMG_9272.jpg","IMG_9325.jpg","IMG_9336.jpg","IMG_9338.jpg","IMG_9363.jpg","IMG_9374.jpg","IMG_9379.jpg","IMG_9462.jpg","IMG_9466.jpg"]
             },
             {
                 title: "Street Writing",
@@ -325,6 +318,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 description: "A typographic exploration that treats lettering as image. Graphic compositions and motion bring together expressive forms, rhythm and visual experimentation.",
                 files: ["stamp.png","mb_r1.jpg","mb_ro1.jpg","mb_v1.jpg","cap.png",]
             },
+            {
+                title: "Linguage",
+                eyebrow: "Campaign",
+                cover: "public/purpose/linguage/Copy of DSC07409.jpg",
+                description: "An exploration of visual language through image-making, typography and applied identity. The pieces form a consistent graphic system across different formats and contexts.",
+                files: ["DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg",]
+            },3
             {
                 title: "Authentic",
                 eyebrow: "Campaign",
