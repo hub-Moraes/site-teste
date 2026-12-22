@@ -324,7 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 cover: "public/purpose/linguage/Copy of DSC07409.jpg",
                 description: "An exploration of visual language through image-making, typography and applied identity. The pieces form a consistent graphic system across different formats and contexts.",
                 files: ["DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","mb_b1.jpg","mb_v1.jpg",]
-            },3
+            },
             {
                 title: "Authentic",
                 eyebrow: "Campaign",
