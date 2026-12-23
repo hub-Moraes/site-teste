@@ -316,18 +316,18 @@ document.addEventListener("DOMContentLoaded", () => {
         document.title = `${project.title} | Lucas Moraes`;
 
         const socialMizoClients = [
-            { title: "Armazém", folder: "armazem" },
-            { title: "CN", folder: "cn" },
-            { title: "Fundação Premium", folder: "fundacao_premium" },
-            { title: "Mizo", folder: "mizo" },
-            { title: "Celeiro", folder: "celeiro" },
-            { title: "Dr. Bernardo", folder: "dr_bernardo" },
-            { title: "Fundação", folder: "fundacao" },
-            { title: "HPC", folder: "hpc" },
-            { title: "Lipo", folder: "lipo" },
-            { title: "Pieta", folder: "pieta" },
-            { title: "Pieta Concept", folder: "pieta_concept" },
-            { title: "PTA", folder: "pta" },
+            { title: "Armazém", folder: "armazem", count: 9 },
+            { title: "CN", folder: "cn", count: 4 },
+            { title: "Fundação Premium", folder: "fundacao_premium", count: 4 },
+            { title: "Mizo", folder: "mizo", count: 12 },
+            { title: "Celeiro", folder: "celeiro", count: 6 },
+            { title: "Dr. Bernardo", folder: "dr_bernardo", count: 5 },
+            { title: "Fundação", folder: "fundacao", count: 5 },
+            { title: "HPC", folder: "hpc", count: 5 },
+            { title: "Lipo", folder: "lipo", count: 9 },
+            { title: "Pieta", folder: "pieta", count: 4 },
+            { title: "Pieta Concept", folder: "pieta_concept", count: 5 },
+            { title: "PTA", folder: "pta", count: 6 },
         ];
 
         const purposeCollections = [
@@ -428,7 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const folderPath = "public/social-mizo/" + client.folder + "/";
             const coverSource = "../" + folderPath + "foto.jpg";
             const gallery = Array.from(
-                { length: 20 },
+                { length: client.count },
                 (_, index) => folderPath + (index + 1) + ".jpg"
             );
             return `
