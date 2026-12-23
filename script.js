@@ -322,7 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 title: "Linguage",
                 eyebrow: "Campaign",
                 cover: "public/purpose/linguage/Copy of DSC07409.jpg",
-                description: "An exploration of visual language through image-making, typography and applied identity. The pieces form a consistent graphic system across different formats and contexts.",
+                description: "Inspired by sign language, the collection led to the development of a distinctive visual communication system for Purpose. The concept was to create an exclusive language using symbols and graphic elements connected to the brand’s visual identity, turning its visual codes into a form of expression and a link to the streetwear universe.",
                 files: ["DSC07640.jpg","DSC07763.jpg","DSC08232.jpg","DSC07354.jpg","DSC07845.jpg","DSC08098.jpg","DSC08178.jpg","DSC08204.jpg","DSC07742.jpg","mb_b1.jpg","mb_v1.jpg",]
             },
             {
