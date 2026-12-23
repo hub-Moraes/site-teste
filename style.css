@@ -5342,3 +5342,58 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
 @media (max-width: 560px) {
     body[data-project="social-mizo"] .purpose-collection-gallery { columns: 1; }
 }
+
+
+/* PROJECT SHOWCASE — PROPORTIONALLY REDUCED COVERS, SAME EDITORIAL STRUCTURE */
+.project-cover-frame {
+    width: 88% !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+}
+
+.project-cover-image {
+    height: clamp(680px, 89svh, 1230px) !important;
+    min-height: 680px !important;
+    max-height: 1230px !important;
+}
+
+.project-showcase-caption {
+    width: 88% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+}
+
+@media (max-width: 900px) {
+    .project-cover-frame,
+    .project-showcase-caption {
+        width: 92% !important;
+    }
+
+    .project-cover-image {
+        height: clamp(560px, 82svh, 900px) !important;
+        min-height: 560px !important;
+        max-height: 900px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-cover-frame,
+    .project-showcase-caption {
+        width: 94% !important;
+    }
+
+    .project-cover-image {
+        height: clamp(480px, 76svh, 720px) !important;
+        min-height: 480px !important;
+        max-height: 720px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-cover-image {
+        height: clamp(440px, 72svh, 640px) !important;
+        min-height: 440px !important;
+        max-height: 640px !important;
+    }
+}
