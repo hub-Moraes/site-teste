@@ -315,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 folder: "writing",
                 eyebrow: "Campaign",
                 cover: "public/purpose/writing/animacao.mp4",
-                description: "A typographic exploration that treats lettering as image. Graphic compositions and motion bring together expressive forms, rhythm and visual experimentation.",
+                description: "Inspired by street writing, better known as graffiti, the collection brings the essence of urban culture and its artistic expression into the pieces. Developed as a summer collection, it consists exclusively of T-shirts, exploring graffiti-inspired visual elements and references to convey attitude, authenticity and the identity of streetwear culture.",
                 files: ["stamp.png","mb_r1.jpg","mb_ro1.jpg","mb_v1.jpg","cap.png",]
             },
             {
