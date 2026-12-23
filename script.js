@@ -110,8 +110,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
         },
         {
-            title: "MISSION X",
-            year: 2019,
+            title: "SOCIAL MIZO",
+            year: 2020,
             description:
                 "Conteúdo, composição e narrativa orientam a construção de uma experiência de leitura que valoriza tanto a informação quanto a expressão visual. A direção gráfica organiza cada página por meio de tipografia, proporção e espaços de respiro, criando continuidade e personalidade ao longo da publicação.",
 
@@ -120,8 +120,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
         },
         {
-            title: "ORLAE",
-            year: 2021,
+            title: "Shoes streetwear",
+            year: 2023,
             description:
                 "O projeto busca tornar a interação mais simples e intuitiva, organizando informações de maneira clara e criando uma jornada digital fácil de acompanhar. Linguagem visual, hierarquia e componentes trabalham em conjunto para dar unidade à interface e manter uma experiência consistente durante a navegação.",
 
@@ -130,8 +130,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
         },
         {
-            title: "LED FORUM",
-            year: 2022,
+            title: "Mission X",
+            year: 2024,
             description:
                 "A comunicação visual foi pensada para acompanhar o LEDForum em seus diferentes pontos de contato, conectando informação, conteúdo e identidade em uma mesma narrativa. A direção gráfica equilibra clareza e impacto visual para destacar temas e organizar a comunicação antes e durante o encontro.",
 
@@ -140,8 +140,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
         },
         {
-            title: "SOCIAL MEDIA",
-            year: 2023,
+            title: "Aura Music",
+            year: 2025,
             description:
                 "Cada peça faz parte de uma comunicação maior. A direção de arte organiza imagens, mensagens e composições para criar uma presença reconhecível nas redes sociais. O sistema visual preserva consistência sem tornar as publicações repetitivas, adaptando a linguagem a diferentes formatos, temas e ritmos de comunicação.",
 
@@ -150,8 +150,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
         },
         {
-            title: "SFS FINS",
-            year: 2025,
+            title: "Social Mundial Lux",
+            year: 2026,
             description:
                 "A identidade visual ganha força quando se mantém reconhecível em todos os pontos de contato. O projeto explora essa continuidade por meio de aplicações e materiais de comunicação, equilibrando clareza, reconhecimento e coerência visual para que a marca se apresente de forma consistente em diferentes suportes.",
 
@@ -160,8 +160,28 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
         },
         {
-            title: "SHOES STREETWEAR",
+            title: "LedForum",
             year: 2026,
+            description:
+                "A apresentação do produto parte do universo streetwear, aproximando o design dos sneakers de uma linguagem visual expressiva e conectada à cultura urbana. Composição e atmosfera trabalham para valorizar o produto e traduzir a atitude da coleção em uma apresentação visual direta, contemporânea e marcante.",
+
+            gallery: [
+                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
+            ],
+        },
+        {
+            title: "Embalagens",
+            year: 2026,
+            description:
+                "A apresentação do produto parte do universo streetwear, aproximando o design dos sneakers de uma linguagem visual expressiva e conectada à cultura urbana. Composição e atmosfera trabalham para valorizar o produto e traduzir a atitude da coleção em uma apresentação visual direta, contemporânea e marcante.",
+
+            gallery: [
+                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85",
+            ],
+        },
+        {
+            title: "Catálogo",
+            year: 2027,
             description:
                 "A apresentação do produto parte do universo streetwear, aproximando o design dos sneakers de uma linguagem visual expressiva e conectada à cultura urbana. Composição e atmosfera trabalham para valorizar o produto e traduzir a atitude da coleção em uma apresentação visual direta, contemporânea e marcante.",
 
