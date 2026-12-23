@@ -453,7 +453,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="shoes-project-copy">
                         <p class="shoes-project-eyebrow">UX/UI Design · E-commerce</p>
                         <h2>Shoes Streetwear</h2>
-                        <p>${escapeHTML(project.description)}</p>
                         <a class="shoes-project-live-link" href="https://hub-moraes.github.io/ShoesStreetwear/" target="_blank" rel="noopener noreferrer">
                             Visit the website <span aria-hidden="true">↗</span>
                         </a>
