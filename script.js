@@ -329,7 +329,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 title: "Authentic",
                 eyebrow: "Campaign",
                 cover: "public/purpose/authentic/lava.png",
-                description: "A visual identity built around authenticity and a distinctive point of view. The collection explores graphic elements, color and typography across a coordinated set of brand applications.",
+                description: "The collection set out to develop a symbolic graphic element that would represent Purpose’s visual identity in an authentic and recognizable way. Using a single artwork as a starting point, we created different print designs, exploring variations in color and context while maintaining a consistent aesthetic. The idea was to strengthen the brand identity through a recurring visual element that connects the different pieces and reinforces its personality.",
                 files: ["Sem Título-2.jpg","mb_b1.jpg","mb_p1.jpg","mb_pa1.jpg",]
             },
         ];
