@@ -5398,41 +5398,37 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
     }
 }
 
-
-/* PROJECT SHOWCASE — ALIGN TITLE EDGE WITH THE ACTUAL COVER START */
+/* PROJECT SHOWCASE — PLACE VERTICAL TITLE OUTSIDE, FLUSH TO COVER LEFT EDGE */
 .project-showcase {
     position: relative !important;
 }
 
-.project-showcase-rail-title {
-    position: absolute !important;
-    top: 50% !important;
-    left: 46.5% !important;
-    margin: 0 !important;
-    transform: translate(-100%, -50%) rotate(180deg) !important;
-}
-
-@media (max-width: 900px) {
-    .project-showcase-rail-title {
-        left: 46.5% !important;
-    }
-}
-
-@media (max-width: 600px) {
-    .project-showcase-rail-title {
-        left: 46.5% !important;
-    }
-}
-
-
-/* PROJECT SHOWCASE — POSITION THE TITLE RELATIVE TO THE FULL PROJECT ROW */
 .project-showcase-rail {
     position: static !important;
 }
 
 .project-showcase-rail-title {
     position: absolute !important;
-    left: 46.5% !important;
     top: 50% !important;
+    left: 10.3% !important;
+    margin: 0 !important;
     transform: translate(-100%, -50%) rotate(180deg) !important;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-rail-title {
+        left: 8.5% !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase-rail-title {
+        left: 6% !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .project-showcase-rail-title {
+        left: 5% !important;
+    }
 }
