@@ -269,12 +269,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const alignProjectTitles = () => {
             projectsShowcase.querySelectorAll(".project-showcase").forEach((article) => {
+                const rail = article.querySelector(".project-showcase-rail");
                 const title = article.querySelector(".project-showcase-rail-title");
                 const cover = article.querySelector(".project-cover-frame");
-                if (!title || !cover) return;
+                if (!rail || !title || !cover) return;
 
-                // Use the article as the single positioning reference.
+                // Remove the rail as an intermediate positioning context.
+                // The title must use the article as its containing block.
                 article.style.position = "relative";
+                rail.style.position = "static";
                 title.style.position = "absolute";
                 title.style.transform = "rotate(180deg)";
                 title.style.margin = "0";
@@ -287,7 +290,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 const coverRect = cover.getBoundingClientRect();
                 const titleRect = title.getBoundingClientRect();
 
-                // Align the title's right edge exactly with the cover's left edge.
                 const coverLeft = coverRect.left - articleRect.left;
                 const coverTop = coverRect.top - articleRect.top;
 
