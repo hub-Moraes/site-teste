@@ -269,21 +269,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const alignProjectTitles = () => {
             projectsShowcase.querySelectorAll(".project-showcase").forEach((article) => {
+                const rail = article.querySelector(".project-showcase-rail");
                 const title = article.querySelector(".project-showcase-rail-title");
                 const cover = article.querySelector(".project-cover-frame");
-                if (!title || !cover) return;
+                if (!rail || !title || !cover) return;
 
+                // The rail is the title's positioned containing block.
+                // Measure the cover against that same reference, not the article.
                 title.style.position = "absolute";
                 title.style.transform = "rotate(180deg)";
                 title.style.left = "0px";
                 title.style.top = "0px";
 
-                const articleRect = article.getBoundingClientRect();
+                const railRect = rail.getBoundingClientRect();
                 const coverRect = cover.getBoundingClientRect();
                 const titleRect = title.getBoundingClientRect();
 
-                title.style.left = (coverRect.left - articleRect.left - titleRect.width) + "px";
-                title.style.top = (coverRect.top - articleRect.top + (coverRect.height - titleRect.height) / 2) + "px";
+                title.style.left = (coverRect.left - railRect.left - titleRect.width) + "px";
+                title.style.top = (coverRect.top - railRect.top + (coverRect.height - titleRect.height) / 2) + "px";
             });
         };
 
