@@ -143,17 +143,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
         },
         {
-            title: "Aura Music",
-            slug: "aura-music",
-            year: 2025,
-            description:
-                "Cada peça faz parte de uma comunicação maior. A direção de arte organiza imagens, mensagens e composições para criar uma presença reconhecível nas redes sociais. O sistema visual preserva consistência sem tornar as publicações repetitivas, adaptando a linguagem a diferentes formatos, temas e ritmos de comunicação.",
-
-            gallery: [
-                "https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=1200&q=85",
-            ],
-        },
-        {
             title: "Social Mundial Lux",
             slug: "social-mundial-lux",
             year: 2026,
