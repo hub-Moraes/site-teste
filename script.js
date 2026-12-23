@@ -269,24 +269,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const alignProjectTitles = () => {
             projectsShowcase.querySelectorAll(".project-showcase").forEach((article) => {
-                const rail = article.querySelector(".project-showcase-rail");
                 const title = article.querySelector(".project-showcase-rail-title");
                 const cover = article.querySelector(".project-cover-frame");
-                if (!rail || !title || !cover) return;
+                if (!title || !cover) return;
 
-                // The rail is the title's positioned containing block.
-                // Measure the cover against that same reference, not the article.
+                // Use the article as the single positioning reference.
+                article.style.position = "relative";
                 title.style.position = "absolute";
                 title.style.transform = "rotate(180deg)";
+                title.style.margin = "0";
+                title.style.right = "auto";
+                title.style.bottom = "auto";
                 title.style.left = "0px";
                 title.style.top = "0px";
 
-                const railRect = rail.getBoundingClientRect();
+                const articleRect = article.getBoundingClientRect();
                 const coverRect = cover.getBoundingClientRect();
                 const titleRect = title.getBoundingClientRect();
 
-                title.style.left = (coverRect.left - railRect.left - titleRect.width) + "px";
-                title.style.top = (coverRect.top - railRect.top + (coverRect.height - titleRect.height) / 2) + "px";
+                // Align the title's right edge exactly with the cover's left edge.
+                const coverLeft = coverRect.left - articleRect.left;
+                const coverTop = coverRect.top - articleRect.top;
+
+                title.style.left = (coverLeft - titleRect.width) + "px";
+                title.style.top = (coverTop + (coverRect.height - titleRect.height) / 2) + "px";
             });
         };
 
