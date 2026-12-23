@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
             slug: "social-mizo",
             year: 2020,
             description:
-                "Conteúdo, composição e narrativa orientam a construção de uma experiência de leitura que valoriza tanto a informação quanto a expressão visual. A direção gráfica organiza cada página por meio de tipografia, proporção e espaços de respiro, criando continuidade e personalidade ao longo da publicação.",
+                "This project presents a selection of social media materials created for different clients during my time at Mizo, a marketing agency. Working with brands across a range of industries meant engaging with distinct audiences, positioning strategies and visual languages, and developing creative solutions tailored to each one. In addition to designing communication materials, I was also responsible for developing each client’s visual identity, building consistent visual communication aligned with the essence of every brand.",
 
             gallery: [
                 "public/social-mizo/capa-mizo.webp",
