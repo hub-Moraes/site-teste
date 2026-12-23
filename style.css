@@ -5318,8 +5318,9 @@ body[data-project="shoes-streetwear"] .shoes-project-subcover {
 
 body[data-project="shoes-streetwear"] .shoes-project-subcover img {
     display: block;
-    width: 100%;
+    width: 105%;
     height: auto;
+    margin-left: -2.5%;
     object-fit: contain;
 }
 
