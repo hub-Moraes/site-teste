@@ -445,7 +445,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         projectDetail.innerHTML = `
             <a class="project-detail-all-projects" href="../index.html#projects"><span aria-hidden="true">←</span><span>all projects</span></a>
-            ${requestedSlug === "purpose" ? purposeContent + regularGallery : requestedSlug === "social-mizo" ? socialMizoContent : `
+            ${requestedSlug === "purpose" ? purposeContent + regularGallery : requestedSlug === "social-mizo" ? socialMizoContent : requestedSlug === "shoes-streetwear" ? `
+                <section class="shoes-project-intro" aria-label="Shoes Streetwear project introduction">
+                    <div class="shoes-project-subcover">
+                        <img src="../public/shoes-streetwear/Capa.png" alt="Shoes Streetwear project subcover" loading="eager">
+                    </div>
+                    <div class="shoes-project-copy">
+                        <p class="shoes-project-eyebrow">UX/UI Design · E-commerce</p>
+                        <h2>Shoes Streetwear</h2>
+                        <p>${escapeHTML(project.description)}</p>
+                        <a class="shoes-project-live-link" href="https://hub-moraes.github.io/ShoesStreetwear/" target="_blank" rel="noopener noreferrer">
+                            Visit the website <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </section>
+                <section class="project-detail-gallery shoes-project-gallery" aria-label="Shoes Streetwear project images">
+                    ${Array.from({ length: 9 }, (_, index) => renderMedia("public/shoes-streetwear/" + (index + 1) + ".png", title, index)).join("")}
+                </section>
+            ` : `
                 <section class="project-detail-gallery" aria-label="${title} project gallery">
                     ${getProjectMedia(project).map((source, index) => renderMedia(source, title, index)).join("")}
                 </section>
