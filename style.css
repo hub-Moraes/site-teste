@@ -5224,7 +5224,7 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
 
 /* PROJECT SHOWCASE — PROPORTIONALLY REDUCED COVERS, SAME EDITORIAL STRUCTURE */
 .project-cover-frame {
-    width: 88% !important;
+    width: 92.4% !important;
     margin-left: auto !important;
     margin-right: 0 !important;
 }
@@ -5236,7 +5236,7 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
 }
 
 .project-showcase-caption {
-    width: 88% !important;
+    width: 92.4% !important;
     max-width: none !important;
     margin-left: auto !important;
     margin-right: 0 !important;
@@ -5245,7 +5245,7 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
 @media (max-width: 900px) {
     .project-cover-frame,
     .project-showcase-caption {
-        width: 92% !important;
+        width: 96.6% !important;
     }
 
     .project-cover-image {
@@ -5258,7 +5258,7 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
 @media (max-width: 600px) {
     .project-cover-frame,
     .project-showcase-caption {
-        width: 94% !important;
+        width: 98.7% !important;
     }
 
     .project-cover-image {
@@ -5318,9 +5318,8 @@ body[data-project="shoes-streetwear"] .shoes-project-subcover {
 
 body[data-project="shoes-streetwear"] .shoes-project-subcover img {
     display: block;
-    width: 105%;
+    width: 100%;
     height: auto;
-    margin-left: -2.5%;
     object-fit: contain;
 }
 
