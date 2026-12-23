@@ -267,6 +267,35 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         }).join("");
 
+        const alignProjectTitles = () => {
+            projectsShowcase.querySelectorAll(".project-showcase").forEach((article) => {
+                const title = article.querySelector(".project-showcase-rail-title");
+                const cover = article.querySelector(".project-cover-frame");
+                if (!title || !cover) return;
+
+                title.style.position = "absolute";
+                title.style.transform = "rotate(180deg)";
+                title.style.left = "0px";
+                title.style.top = "0px";
+
+                const articleRect = article.getBoundingClientRect();
+                const coverRect = cover.getBoundingClientRect();
+                const titleRect = title.getBoundingClientRect();
+
+                title.style.left = (coverRect.left - articleRect.left - titleRect.width) + "px";
+                title.style.top = (coverRect.top - articleRect.top + (coverRect.height - titleRect.height) / 2) + "px";
+            });
+        };
+
+        alignProjectTitles();
+        if (!window.projectTitleAlignmentResizeBound) {
+            window.addEventListener("resize", alignProjectTitles);
+            window.projectTitleAlignmentResizeBound = true;
+        }
+        projectsShowcase.querySelectorAll(".project-cover-frame img").forEach((image) => {
+            if (!image.complete) image.addEventListener("load", alignProjectTitles, { once: true });
+        });
+
         projectsShowcase.querySelectorAll(".project-cover-sound").forEach((button) => {
             button.addEventListener("click", (event) => {
                 event.preventDefault();
