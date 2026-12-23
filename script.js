@@ -284,6 +284,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    function getProjectHomeAnchor(slug) {
+        const index = projectsData.findIndex((item) => getProjectSlug(item) === slug);
+        return index >= 0 ? `#project-${index + 1}` : "#projects";
+    }
+
     function renderProjectDetail() {
         if (!projectDetail) return;
 
@@ -444,7 +449,7 @@ document.addEventListener("DOMContentLoaded", () => {
             : "";
 
         projectDetail.innerHTML = `
-            <a class="project-detail-all-projects" href="../index.html#projects"><span aria-hidden="true">←</span><span>all projects</span></a>
+            <a class="project-detail-all-projects" href="../index.html${getProjectHomeAnchor(requestedSlug)}"><span aria-hidden="true">←</span><span>all projects</span></a>
             ${requestedSlug === "purpose" ? purposeContent + regularGallery : requestedSlug === "social-mizo" ? socialMizoContent : requestedSlug === "shoes-streetwear" ? `
                 <section class="shoes-project-intro" aria-label="Shoes Streetwear project introduction">
                     <div class="shoes-project-subcover">
@@ -467,7 +472,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </section>
             `}
             <footer class="project-detail-footer">
-                <a href="../index.html#projects">← Back to selected projects</a>
+                <a href="../index.html${getProjectHomeAnchor(requestedSlug)}">← Back to selected projects</a>
                 <a href="../index.html#contact">Get in touch ↗</a>
             </footer>
         `;
@@ -489,4 +494,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     renderProjectShowcase();
     renderProjectDetail();
+
+    // Restore the exact project position when returning from an individual page.
+    if (projectsShowcase && window.location.hash.startsWith("#project-")) {
+        requestAnimationFrame(() => {
+            const target = document.getElementById(window.location.hash.slice(1));
+            target?.scrollIntoView({ behavior: "instant", block: "start" });
+        });
+    }
 });
