@@ -315,6 +315,21 @@ document.addEventListener("DOMContentLoaded", () => {
         const title = escapeHTML(project.title.charAt(0).toUpperCase() + project.title.slice(1).toLowerCase());
         document.title = `${project.title} | Lucas Moraes`;
 
+        const socialMizoClients = [
+            { title: "Armazém", folder: "armazem" },
+            { title: "CN", folder: "cn" },
+            { title: "Fundação Premium", folder: "fundacao_premium" },
+            { title: "Mizo", folder: "mizo" },
+            { title: "Celeiro", folder: "celeiro" },
+            { title: "Dr. Bernardo", folder: "dr_bernardo" },
+            { title: "Fundação", folder: "fundacao" },
+            { title: "HPC", folder: "hpc" },
+            { title: "Lipo", folder: "lipo" },
+            { title: "Pieta", folder: "pieta" },
+            { title: "Pieta Concept", folder: "pieta_concept" },
+            { title: "PTA", folder: "pta" },
+        ];
+
         const purposeCollections = [
             {
                 title: "Fast Space Food",
@@ -409,6 +424,31 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         }).join("");
 
+        const socialMizoContent = socialMizoClients.map((client, clientIndex) => {
+            const folderPath = "public/social-mizo/" + client.folder + "/";
+            const coverSource = "../" + folderPath + "foto.jpg";
+            const gallery = Array.from(
+                { length: 20 },
+                (_, index) => folderPath + (index + 1) + ".jpg"
+            );
+            return `
+                <section class="purpose-collection-section social-mizo-client-section" aria-label="${escapeHTML(client.title)} client">
+                    <div class="purpose-collection-intro">
+                        <div class="purpose-collection-image">
+                            <img src="${escapeHTML(coverSource)}" alt="${escapeHTML(client.title)} client cover" loading="${clientIndex < 2 ? "eager" : "lazy"}">
+                        </div>
+                        <div class="purpose-collection-copy">
+                            <p class="purpose-collection-eyebrow">Client ${String(clientIndex + 1).padStart(2, "0")}</p>
+                            <h2>${escapeHTML(client.title)}</h2>
+                        </div>
+                    </div>
+                    <div class="project-detail-gallery purpose-collection-gallery" aria-label="${escapeHTML(client.title)} project images">
+                        ${gallery.map((source, index) => renderMedia(source, client.title, index)).join("")}
+                    </div>
+                </section>
+            `;
+        }).join("");
+
         const regularMedia = getProjectMedia(project).filter((source) => !source.includes("/fast-space-food/") && !source.includes("/authentic/") && !source.includes("/linguage/") && !source.includes("/oldschool/") && !source.includes("/skate/") && !source.includes("/writing/") && source !== "public/purpose/capa.jpg");
         const regularGallery = regularMedia.length
             ? `<section class="project-detail-gallery purpose-collection-gallery" aria-label="Additional Purpose project material">${regularMedia.map((source, index) => renderMedia(source, title, index)).join("")}</section>`
@@ -416,7 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         projectDetail.innerHTML = `
             <a class="project-detail-all-projects" href="../index.html#projects"><span aria-hidden="true">←</span><span>all projects</span></a>
-            ${requestedSlug === "purpose" ? purposeContent + regularGallery : `
+            ${requestedSlug === "purpose" ? purposeContent + regularGallery : requestedSlug === "social-mizo" ? socialMizoContent : `
                 <section class="project-detail-gallery" aria-label="${title} project gallery">
                     ${getProjectMedia(project).map((source, index) => renderMedia(source, title, index)).join("")}
                 </section>
