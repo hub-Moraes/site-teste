@@ -5420,8 +5420,3 @@ body[data-project="shoes-streetwear"] .shoes-project-gallery .project-detail-med
 }
 
 
-/* PROJECT COVER IMAGES — 10% WIDER HORIZONTALLY */
-.project-cover-frame {
-    width: 110% !important;
-    max-width: none !important;
-}
