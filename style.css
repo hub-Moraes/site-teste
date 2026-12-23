@@ -5399,27 +5399,27 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
 }
 
 
-/* PROJECT SHOWCASE — MOVE VERTICAL TITLE TO THE COVER'S LEFT EDGE */
+/* PROJECT SHOWCASE — ALIGN TITLE EDGE WITH THE ACTUAL COVER START */
 .project-showcase {
-    position: relative;
+    position: relative !important;
 }
 
 .project-showcase-rail-title {
     position: absolute !important;
     top: 50% !important;
-    left: calc(86px + (100% - 102px) * 0.12) !important;
+    left: 46.5% !important;
     margin: 0 !important;
     transform: translate(-100%, -50%) rotate(180deg) !important;
 }
 
 @media (max-width: 900px) {
     .project-showcase-rail-title {
-        left: calc(86px + (100% - 102px) * 0.08) !important;
+        left: 46.5% !important;
     }
 }
 
 @media (max-width: 600px) {
     .project-showcase-rail-title {
-        left: calc(86px + (100% - 102px) * 0.06) !important;
+        left: 46.5% !important;
     }
 }
