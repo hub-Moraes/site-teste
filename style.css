@@ -5397,3 +5397,30 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
         max-height: 640px !important;
     }
 }
+
+
+/* PROJECT SHOWCASE — KEEP VERTICAL TITLES FLUSH WITH COVER EDGES */
+.project-showcase {
+    position: relative;
+}
+
+.project-showcase-rail-title {
+    position: absolute !important;
+    top: 50% !important;
+    left: calc(86px + (100% - 102px) * 0.12) !important;
+    transform: translate(-100%, -50%) rotate(180deg) !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 900px) {
+    .project-showcase-rail-title {
+        left: calc(86px + (100% - 102px) * 0.08) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .project-showcase-rail-title {
+        left: calc(86px + (100% - 102px) * 0.06) !important;
+        transform: translate(-100%, -50%) rotate(180deg) !important;
+    }
+}
