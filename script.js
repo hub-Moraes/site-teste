@@ -125,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
             slug: "shoes-streetwear",
             year: 2023,
             description:
-                "O projeto busca tornar a interação mais simples e intuitiva, organizando informações de maneira clara e criando uma jornada digital fácil de acompanhar. Linguagem visual, hierarquia e componentes trabalham em conjunto para dar unidade à interface e manter uma experiência consistente durante a navegação.",
+                "Shoes Streetwear was my first UX/UI Design project for a web platform, developed as an e-commerce experience focused on footwear from the streetwear universe. I was responsible for the platform’s entire visual and structural concept, from designing the interfaces to defining the browsing experience, while my teammates handled the implementation of the system’s logic and functionalities.",
 
             gallery: [
                 "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
