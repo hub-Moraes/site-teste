@@ -316,18 +316,18 @@ document.addEventListener("DOMContentLoaded", () => {
         document.title = `${project.title} | Lucas Moraes`;
 
         const socialMizoClients = [
-            { title: "Armazém", folder: "armazem", count: 9 },
-            { title: "CN", folder: "cn", count: 4 },
+            { title: "Armazém Garagem Bar", folder: "armazem", count: 9 },
+            { title: "Centro Nacional", folder: "cn", count: 4 },
             { title: "Fundação Premium", folder: "fundacao_premium", count: 4 },
-            { title: "Mizo", folder: "mizo", count: 12 },
+            { title: "Mizo Marketing", folder: "mizo", count: 12 },
             { title: "Celeiro", folder: "celeiro", count: 6 },
             { title: "Dr. Bernardo", folder: "dr_bernardo", count: 5 },
             { title: "Fundação", folder: "fundacao", count: 5 },
-            { title: "HPC", folder: "hpc", count: 5 },
-            { title: "Lipo", folder: "lipo", count: 9 },
-            { title: "Pieta", folder: "pieta", count: 4 },
-            { title: "Pieta Concept", folder: "pieta_concept", count: 5 },
-            { title: "PTA", folder: "pta", count: 6 },
+            { title: "Hospital da Plástica de Curitiba", folder: "hpc", count: 5 },
+            { title: "Lipo Concept", folder: "lipo", count: 9 },
+            { title: "Hospital Pietà", folder: "pieta", count: 4 },
+            { title: "Pietà Concept", folder: "pieta_concept", count: 5 },
+            { title: "PTA Corretora de Seguros", folder: "pta", count: 6 },
         ];
 
         const purposeCollections = [
