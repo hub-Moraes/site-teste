@@ -5275,3 +5275,28 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
         max-height: 640px !important;
     }
 }
+
+/* Título do projeto colado à capa */
+.project-showcase {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    column-gap: 0 !important;
+}
+.project-showcase-rail {
+    padding: 0 !important;
+}
+.project-showcase-rail-title {
+    line-height: 1 !important;
+}
+.project-showcase {
+    padding-left: calc(clamp(64px, 5.5vw, 76px) + 10.5vw) !important;
+}
+.project-cover-frame,
+.project-showcase-caption {
+    width: 100% !important;
+}
+@media (max-width: 900px) {
+    .project-showcase { padding-left: calc(56px + 6vw) !important; }
+}
+@media (max-width: 600px) {
+    .project-showcase { padding-left: calc(48px + 4vw) !important; }
+}

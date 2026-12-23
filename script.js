@@ -267,46 +267,6 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         }).join("");
 
-        const alignProjectTitles = () => {
-            projectsShowcase.querySelectorAll(".project-showcase").forEach((article) => {
-                const rail = article.querySelector(".project-showcase-rail");
-                const title = article.querySelector(".project-showcase-rail-title");
-                const cover = article.querySelector(".project-cover-frame");
-                if (!rail || !title || !cover) return;
-
-                // Remove the rail as an intermediate positioning context.
-                // The title must use the article as its containing block.
-                article.style.position = "relative";
-                rail.style.position = "static";
-                title.style.position = "absolute";
-                title.style.transform = "rotate(180deg)";
-                title.style.margin = "0";
-                title.style.right = "auto";
-                title.style.bottom = "auto";
-                title.style.left = "0px";
-                title.style.top = "0px";
-
-                const articleRect = article.getBoundingClientRect();
-                const coverRect = cover.getBoundingClientRect();
-                const titleRect = title.getBoundingClientRect();
-
-                const coverLeft = coverRect.left - articleRect.left;
-                const coverTop = coverRect.top - articleRect.top;
-
-                title.style.left = (coverLeft - titleRect.width) + "px";
-                title.style.top = (coverTop + (coverRect.height - titleRect.height) / 2) + "px";
-            });
-        };
-
-        alignProjectTitles();
-        if (!window.projectTitleAlignmentResizeBound) {
-            window.addEventListener("resize", alignProjectTitles);
-            window.projectTitleAlignmentResizeBound = true;
-        }
-        projectsShowcase.querySelectorAll(".project-cover-frame img").forEach((image) => {
-            if (!image.complete) image.addEventListener("load", alignProjectTitles, { once: true });
-        });
-
         projectsShowcase.querySelectorAll(".project-cover-sound").forEach((button) => {
             button.addEventListener("click", (event) => {
                 event.preventDefault();
