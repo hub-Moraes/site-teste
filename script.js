@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Conteúdo, composição e narrativa orientam a construção de uma experiência de leitura que valoriza tanto a informação quanto a expressão visual. A direção gráfica organiza cada página por meio de tipografia, proporção e espaços de respiro, criando continuidade e personalidade ao longo da publicação.",
 
             gallery: [
-                "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
+                "public/social-mizo/capa-mizo.webp",
             ],
         },
         {
