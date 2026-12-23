@@ -5420,3 +5420,15 @@ body[data-project="shoes-streetwear"] .shoes-project-gallery .project-detail-med
 }
 
 
+
+
+/* DESKTOP HERO — SHIFT THE PORTRAIT AND COPY SLIGHTLY TO THE RIGHT */
+@media (min-width: 769px) {
+    .intro-section {
+        grid-template-columns: 52% 48% !important;
+    }
+
+    .intro-copy {
+        padding-left: max(calc(3rem + 2.5vw), calc((100vw - 76rem) / 2)) !important;
+    }
+}
