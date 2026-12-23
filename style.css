@@ -5423,3 +5423,16 @@ body[data-project="social-mizo"] .purpose-collection-gallery .project-detail-med
         left: 46.5% !important;
     }
 }
+
+
+/* PROJECT SHOWCASE — POSITION THE TITLE RELATIVE TO THE FULL PROJECT ROW */
+.project-showcase-rail {
+    position: static !important;
+}
+
+.project-showcase-rail-title {
+    position: absolute !important;
+    left: 46.5% !important;
+    top: 50% !important;
+    transform: translate(-100%, -50%) rotate(180deg) !important;
+}
