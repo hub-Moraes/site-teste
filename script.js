@@ -307,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 folder: "oldschool",
                 eyebrow: "Campaign",
                 cover: "public/purpose/oldschool/Old school Animação.mp4",
-                description: "A photographic collection with an intentionally nostalgic atmosphere. The images focus on texture, character and spontaneous moments, brought together through a consistent art direction.",
+                description: "The collection was developed with inspiration from old-school aesthetics, bringing a visual approach that revisits classic and timeless references. The pieces feature a more neutral color palette, creating a balanced and versatile composition, with an identity that values simplicity and the influence of vintage fashion.",
                 files: ["IMG_1954.JPG","IMG_1955.JPG","IMG_9259.jpg","IMG_9264.jpg","IMG_9266.jpg","IMG_9267.jpg","IMG_9272.jpg","IMG_9325.jpg","IMG_9336.jpg","IMG_9338.jpg","IMG_9363.jpg","IMG_9374.jpg","IMG_9379.jpg","IMG_9462.jpg","IMG_9466.jpg"]
             },
             {
