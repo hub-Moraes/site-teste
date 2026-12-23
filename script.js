@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Shoes Streetwear was my first UX/UI Design project for a web platform, developed as an e-commerce experience focused on footwear from the streetwear universe. I was responsible for the platform’s entire visual and structural concept, from designing the interfaces to defining the browsing experience, while my teammates handled the implementation of the system’s logic and functionalities.",
 
             gallery: [
-                "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
+                "public/shoes-streetwear/capa.png",
             ],
         },
         {
